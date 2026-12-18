@@ -12,7 +12,9 @@
 <style>
     :root{--navy:#102b50;--navy2:#173e70;--orange:#f47721;--ink:#111827;--muted:#6b7280;--paper:#fff;--soft:#f6f7f9}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Geist,Arial,sans-serif;color:var(--ink);background:var(--paper)}a{color:inherit;text-decoration:none}button{font:inherit}
-    .navbar{position:fixed;z-index:50;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:15px 4vw;background:#ffffffeb;backdrop-filter:blur(14px)}
+
+    /* Navbar & Drawer */
+    .navbar{position:fixed;z-index:50;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:15px 4vw;background:#ffffffeb;backdrop-filter:blur(14px);border-bottom:1px solid rgba(16,43,80,.06)}
     .brand{display:inline-flex;align-items:center;gap:10px;color:var(--navy);font-size:23px;letter-spacing:-1.4px;font-weight:800}.brand svg{height:38px;width:auto}.brand strong{color:var(--orange)}
     .hamburger{position:absolute;left:50%;transform:translateX(-50%);border:0;background:none;display:flex;flex-direction:column;gap:5px;padding:12px;cursor:pointer}.hamburger span{height:2px;width:24px;background:#171717;border-radius:9px;transition:.25s}
     .nav-cta,.drawer-cta{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:999px;padding:12px 20px;font-size:13px;font-weight:600;transition:.2s}.nav-cta:hover,.drawer-cta:hover{background:var(--navy2);transform:translateY(-1px)}
@@ -20,22 +22,66 @@
     .drawer{position:fixed;z-index:70;right:0;top:0;height:100dvh;width:min(100%,440px);background:white;padding:27px 34px;transform:translateX(105%);transition:.5s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column}.drawer.open{transform:translateX(0)}
     .drawer-head{display:flex;align-items:center;justify-content:space-between}.close{width:42px;height:42px;border:0;border-radius:50%;background:#f1f2f4;display:grid;place-items:center;cursor:pointer;font-size:22px;color:var(--navy)}
     .drawer-links{display:flex;flex-direction:column;margin-top:12vh}.drawer-links a{font-size:32px;letter-spacing:-1.5px;font-weight:600;padding:13px 0;display:flex;justify-content:space-between;border-bottom:1px solid #eee;opacity:0;transform:translateX(20px);transition:.45s}.drawer.open .drawer-links a{opacity:1;transform:none}.drawer-links a:hover{color:var(--orange)}.drawer-cta{align-self:flex-start;margin-top:38px}.drawer-note{margin-top:auto;font-size:10px;letter-spacing:3px;color:#888}
+
+    /* Hero */
     .hero{text-align:center;padding:155px 24px 24px;max-width:1080px;margin:auto}.eyebrow{display:flex;align-items:center;justify-content:center;gap:10px;font-size:10px;letter-spacing:2.4px;font-weight:700;color:#737373;margin:0 0 24px}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}
     h1{font-size:clamp(43px,7.6vw,94px);line-height:.99;letter-spacing:-.075em;font-weight:600;color:var(--navy);margin:0}h1 em,.contact h2 em{font-style:normal;color:var(--orange)}
     .hero-copy{font-size:clamp(15px,1.5vw,19px);line-height:1.7;max-width:660px;margin:26px auto 0;color:#414852}.text-link{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;border-bottom:1px solid #aaa;padding-bottom:5px}.hero-link{margin-top:25px}.text-link:hover{color:var(--orange);border-color:var(--orange)}
+
     /* Galeri Lengkung Perspektif Slow Slide */
     .gallery{position:relative;padding:18px 0 14px;overflow:hidden}.viewport{overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;padding:12px 0}.viewport:active{cursor:grabbing}.track{display:flex;width:max-content;will-change:transform}
-    .slide{position:relative;flex:none;margin-right:14px;width:clamp(240px,23vw,330px);height:clamp(330px,38vw,490px);overflow:hidden;background:linear-gradient(145deg,#e9edf2,#cfd7e2 50%,#f5f5f5);cursor:pointer}
+    .slide{position:relative;flex:none;margin-right:14px;width:clamp(240px,23vw,330px);height:clamp(330px,38vw,490px);overflow:hidden;border-radius:14px;background:linear-gradient(145deg,#e9edf2,#cfd7e2 50%,#f5f5f5);cursor:pointer}
     .slide img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:transform .5s ease}
     .slide:hover img{transform:scale(1.04)}
-    .slide-info{position:absolute;inset:auto 0 46px;padding:30px 16px 12px;background:linear-gradient(0deg,#102b50e6,transparent);color:#fff;opacity:0;transition:.3s;pointer-events:none}
+    .slide-info{position:absolute;inset:auto 0 0;padding:34px 16px 14px;background:linear-gradient(0deg,#102b50e8,transparent);color:#fff;opacity:0;transition:.3s;pointer-events:none}
     .slide:hover .slide-info{opacity:1}
     .slide-info b{display:block;font-size:14px;font-weight:600}.slide-info small{font-size:11px;color:#d6deea}
     .mask{position:absolute;left:0;right:0;height:78px;z-index:5;pointer-events:none}.mask svg{width:100%;height:100%;display:block}.top{top:10px}.bottom{bottom:24px}
     .caption{display:flex;justify-content:space-between;padding:8px 4.3vw 0;color:#888;font-size:9px;letter-spacing:2px}
-    .intro{text-align:center;max-width:780px;margin:auto;padding:56px 24px 90px}.intro-brand{width:min(360px,80%);height:auto;margin:0 auto 28px;display:block}.intro .eyebrow{margin-bottom:19px}.intro-copy{font-size:clamp(18px,2.1vw,25px);line-height:1.55;letter-spacing:-.6px;color:var(--navy);margin:0}.intro-links{display:flex;justify-content:center;gap:36px;margin-top:27px}.intro-links a{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;border-bottom:1px solid #aaa;padding-bottom:5px}
-    .services{background:var(--soft);padding:92px 7vw 105px}.section-heading{display:flex;justify-content:space-between;align-items:end;max-width:1200px;margin:0 auto 45px}.section-heading .eyebrow,.contact .eyebrow{justify-content:flex-start;margin-bottom:18px}.section-heading h2,.contact h2{font-size:clamp(38px,5vw,64px);line-height:1.02;letter-spacing:-.07em;color:var(--navy);font-weight:600;margin:0}.aside{max-width:280px;color:#626a75;line-height:1.7;font-size:14px;margin:0 0 4px}
+
+    /* Intro */
+    .intro{text-align:center;max-width:780px;margin:auto;padding:56px 24px 86px}.intro-brand{width:min(360px,80%);height:auto;margin:0 auto 28px;display:block}.intro .eyebrow{margin-bottom:19px}.intro-copy{font-size:clamp(18px,2.1vw,25px);line-height:1.55;letter-spacing:-.6px;color:var(--navy);margin:0}.intro-links{display:flex;justify-content:center;gap:36px;margin-top:27px}.intro-links a{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;border-bottom:1px solid #aaa;padding-bottom:5px}
+
+    /* Services */
+    .services{background:var(--soft);padding:92px 7vw 100px}.section-heading{display:flex;justify-content:space-between;align-items:end;max-width:1200px;margin:0 auto 45px}.section-heading .eyebrow,.contact .eyebrow{justify-content:flex-start;margin-bottom:18px}.section-heading h2,.contact h2{font-size:clamp(38px,5vw,64px);line-height:1.02;letter-spacing:-.07em;color:var(--navy);font-weight:600;margin:0}.aside{max-width:280px;color:#626a75;line-height:1.7;font-size:14px;margin:0 0 4px}
     .service-grid{display:grid;grid-template-columns:repeat(4,1fr);max-width:1200px;margin:auto;border-top:1px solid #d9dde3;border-bottom:1px solid #d9dde3}.service{padding:27px 22px 30px 0;border-right:1px solid #d9dde3;min-height:235px}.service+.service{padding-left:22px}.service:last-child{border:0}.service-icon{width:42px;height:42px;border:1px solid #d5dbe3;border-radius:50%;display:grid;place-items:center;color:var(--orange);margin-bottom:23px;font-size:19px}.service small{font-size:10px;letter-spacing:2px;color:#9ca3af}.service h3{font-size:18px;letter-spacing:-.5px;color:var(--navy);margin:12px 0 9px}.service p{font-size:13px;line-height:1.65;color:#6b7280;max-width:230px;margin:0}
+
+    /* Banner Poster Promosi */
+    .poster-sec{padding:76px 7vw 20px;background:var(--paper)}
+    .poster-card{max-width:1200px;margin:auto;border-radius:22px;overflow:hidden;background:linear-gradient(125deg,var(--navy) 0%,var(--navy2) 60%,#1e4e8c 100%);color:#fff;display:grid;grid-template-columns:1.15fr .85fr;box-shadow:0 20px 50px rgba(16,43,80,.14)}
+    .poster-content{padding:44px 40px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+    .poster-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(244,119,33,.18);border:1px solid rgba(244,119,33,.45);color:#ffb37a;padding:6px 14px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:1.6px;margin-bottom:16px}
+    .poster-content h2{margin:0 0 12px;font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.05em;color:#fff}
+    .poster-content p{margin:0 0 24px;font-size:15px;line-height:1.65;color:#dbe4f0;max-width:480px}
+    .poster-btn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#fff;padding:13px 24px;border-radius:999px;font-size:13px;font-weight:700;transition:.2s;box-shadow:0 10px 24px rgba(244,119,33,.35)}
+    .poster-btn:hover{background:#ff8a3a;transform:translateY(-2px)}
+    .poster-img-wrap{position:relative;min-height:300px;overflow:hidden;background:#0b1e38}
+    .poster-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* Galeri Video Slider (3 Kartu per Tampilan, Maks 10 Video, Klik Pop-up) */
+    .video-sec{padding:88px 7vw;background:var(--soft);overflow:hidden}
+    .video-slider-wrap{position:relative;max-width:1200px;margin:auto}
+    .video-viewport{overflow:hidden;border-radius:16px}
+    .video-track{display:flex;gap:20px;transition:transform .65s cubic-bezier(.22,1,.36,1);will-change:transform}
+    .vid-card{flex:0 0 calc((100% - 40px)/3);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 28px rgba(16,43,80,.06);border:1px solid #e5e7eb;display:flex;flex-direction:column;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
+    .vid-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(16,43,80,.12)}
+    .vid-frame{position:relative;aspect-ratio:16/9;background:#0f172a;overflow:hidden}
+    .vid-frame img,.vid-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;pointer-events:none}
+    .vid-play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(0deg,#102b5099,#102b5033);transition:.25s}
+    .vid-play span{width:54px;height:54px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:20px;padding-left:3px;box-shadow:0 10px 24px #f4772166;transition:transform .25s ease}
+    .vid-card:hover .vid-play span{transform:scale(1.1)}
+    .vid-body{padding:18px 20px}
+    .vid-body h3{margin:0 0 6px;font-size:17px;color:var(--navy);letter-spacing:-.4px}
+    .vid-body p{margin:0;font-size:13px;color:#6b7280;line-height:1.5}
+    .vid-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:44px;height:44px;border:0;border-radius:50%;background:#ffffffeb;color:var(--navy);box-shadow:0 8px 20px #00000024;cursor:pointer;font-size:18px;font-weight:700;display:grid;place-items:center;transition:.2s}
+    .vid-nav:hover{background:var(--orange);color:#fff}
+    .vid-nav.prev{left:-18px}
+    .vid-nav.next{right:-18px}
+    .vid-dots{display:flex;justify-content:center;gap:8px;margin-top:20px;flex-wrap:wrap}
+    .vid-dots button{width:9px;height:9px;border:0;border-radius:999px;background:#cbd5e1;padding:0;cursor:pointer;transition:.25s}
+    .vid-dots button.on{width:26px;background:var(--orange)}
+
+    /* Simulasi & Kalkulator */
     .sim{padding:92px 7vw 100px;background:var(--paper)}.sim .section-heading{margin-bottom:30px}.sim .section-heading h2{font-size:clamp(32px,4vw,52px)}
     .sim-grid{display:grid;grid-template-columns:7fr 3fr;gap:18px;max-width:1200px;margin:auto;align-items:stretch}
     .sim-slider{position:relative;border-radius:16px;overflow:hidden;min-height:490px;background:linear-gradient(145deg,#e9edf2,#cfd7e2 50%,#f5f5f5)}
@@ -49,6 +95,7 @@
     .sim-arrow:hover{background:var(--orange);color:#fff;transform:translateY(-50%) scale(1.06)}
     .sim-arrow.prev{left:14px}
     .sim-arrow.next{right:14px}
+
     /* Pop-up Banner Promosi */
     .promo-modal{position:fixed;inset:0;z-index:95;background:#00000088;backdrop-filter:blur(5px);display:none;place-items:center;padding:20px}
     .promo-modal.show{display:grid}
@@ -64,6 +111,8 @@
     .promo-close-btn{background:#f1f3f5;color:#374151;border:0;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer}
     .promo-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:#ffffffe0;color:var(--navy);font-size:20px;font-weight:700;cursor:pointer;display:grid;place-items:center;z-index:2;box-shadow:0 2px 10px #00000024}
     .promo-x:hover{background:var(--orange);color:#fff}
+
+    /* Kalkulator */
     .sim-calc{background:var(--navy);color:#fff;border-radius:16px;padding:22px 20px 20px;display:flex;flex-direction:column;gap:13px}.sim-calc h3{margin:0;font-size:18px;letter-spacing:-.5px;font-weight:600}.sim-sub{font-size:12px;line-height:1.5;color:#aebbd0;margin:4px 0 0}
     .sim-field{display:flex;flex-direction:column;gap:6px}.sim-field>label,.sim-field>span{font-size:11px;font-weight:600;color:#c5d0de}
     .sim-calc select,.sim-calc input[type=number]{width:100%;height:40px;border:1px solid #ffffff2b;background:#ffffff14;color:#fff;border-radius:10px;padding:0 12px;font:inherit;font-size:14px;outline:none}.sim-calc select option{color:#111827}
@@ -71,21 +120,26 @@
     .sim-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#ffffff14;border-radius:10px;padding:3px}.sim-seg button{border:0;background:none;color:#c5d0de;height:32px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}.sim-seg button.on{background:#fff;color:var(--navy)}
     .sim-out{margin-top:auto;border-top:1px solid #ffffff22;padding-top:14px}.sim-out small{font-size:11px;color:#aebbd0;display:block}.sim-price{font-size:clamp(21px,2.1vw,26px);font-weight:700;letter-spacing:-1px;margin:5px 0 4px}.sim-note{font-size:10px;line-height:1.5;color:#8fa0b8;margin:8px 0 12px}
     .sim-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--orange);color:#fff;border-radius:999px;padding:12px 18px;font-size:13px;font-weight:600;transition:.2s}.sim-btn:hover{background:#ff8a3a}
+
+    /* Testimoni */
     .testi{padding:0 7vw 70px}.testi-box{position:relative;max-width:1200px;height:100px;margin:auto;border-radius:16px;background:var(--soft);overflow:hidden}
     .t-slide{width:100%;height:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:0 28px}
     .t-q{font-size:54px;line-height:.8;color:var(--orange);font-weight:700;padding-top:14px}
     .t-slide p{margin:0;font-size:15px;line-height:1.5;color:var(--navy)}
     .t-by{text-align:right;font-size:13px}.t-by b{display:block;color:var(--navy)}.t-by small{color:#6b7280;font-size:11px}
-    /* Lightbox Preview Foto */
+
+    /* Lightbox Foto & Video */
     .lb{position:fixed;inset:0;z-index:90;background:#000d;backdrop-filter:blur(6px);display:none;place-items:center;padding:24px}
     .lb.show{display:grid}.lb-box{max-width:860px;width:100%;text-align:center;color:#fff}
     .lb-box img{max-height:76vh;max-width:100%;border-radius:14px;box-shadow:0 20px 50px #0008}
     .lb-box h4{margin:14px 0 4px;font-size:18px}.lb-box p{margin:0;font-size:13px;color:#cbd5e1}
     .lb-close{position:fixed;top:20px;right:24px;width:44px;height:44px;border-radius:50%;border:0;background:#fff2;color:#fff;font-size:24px;cursor:pointer}
+
     /* Tombol WhatsApp Melayang */
     .wa-float{position:fixed;right:22px;bottom:22px;z-index:80;display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#fff;padding:13px 20px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 10px 28px #25d36655;transition:.25s}
     .wa-float:hover{transform:translateY(-3px);background:#20bd5a}
     .wa-float svg{width:22px;height:22px;fill:currentColor}
+
     /* Admin Panel */
     .adm-btn{background:none;border:1px solid #ffffff33;color:#c5d0de;padding:6px 14px;border-radius:999px;font-size:11px;cursor:pointer;transition:.2s}
     .adm-btn:hover{border-color:var(--orange);color:#fff}
@@ -114,11 +168,33 @@
     .ax-gacts button{padding:5px 10px;font-size:11px}
     .ax-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 22px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:120}
     .ax-toast.show{opacity:1}
+
+    /* Kontak & Footer */
     .contact{display:flex;justify-content:space-between;align-items:end;gap:50px;padding:80px 8vw 110px;max-width:1400px;margin:auto}.contact-right{max-width:400px}.contact-right p{font-size:16px;line-height:1.7;color:#5e6671;margin:0 0 24px}.contact-link{display:inline-flex;align-items:center;gap:12px;font-size:15px;font-weight:700;color:var(--navy);border-bottom:1px solid #9ca3af;padding-bottom:8px}.contact-link:hover{color:var(--orange);border-color:var(--orange)}
     .contact-meta{margin-top:16px;display:grid;gap:6px;font-size:13px;color:#5e6671}.contact-meta a{color:var(--navy);font-weight:600}
     footer{background:var(--navy);color:white;padding:27px 5vw;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}footer .brand{color:#fff}footer>span{font-size:11px;color:#c5d0de}
-    @media(max-width:960px){.sim-grid{grid-template-columns:1fr}.sim-slider{min-height:360px}}
-    @media(max-width:700px){.nav-cta{display:none}.service-grid{grid-template-columns:1fr 1fr}.section-heading,.contact{display:block}.contact-right{margin-top:30px}.mask{height:48px}.ax-grid{grid-template-columns:1fr}.wa-float span{display:none}.wa-float{padding:14px}footer{flex-direction:column;align-items:flex-start}}
+
+    @media(max-width:960px){
+        .sim-grid,.poster-card{grid-template-columns:1fr}
+        .sim-slider{min-height:360px}
+        .poster-content{padding:32px 24px}
+        .poster-img-wrap{min-height:240px}
+        .vid-card{flex:0 0 calc((100% - 20px)/2)}
+    }
+    @media(max-width:700px){
+        .vid-card{flex:0 0 100%}
+        .vid-nav.prev{left:8px}
+        .vid-nav.next{right:8px}
+        .nav-cta{display:none}
+        .service-grid{grid-template-columns:1fr 1fr}
+        .section-heading,.contact{display:block}
+        .contact-right{margin-top:30px}
+        .mask{height:48px}
+        .ax-grid{grid-template-columns:1fr}
+        .wa-float span{display:none}
+        .wa-float{padding:14px}
+        footer{flex-direction:column;align-items:flex-start}
+    }
 </style>
 </head>
 <body>
@@ -156,8 +232,10 @@
     </div>
     <nav class="drawer-links">
         <a href="#beranda">Beranda <span>↗</span></a>
-        <a href="#galeri-15">Galeri Proyek <span>↗</span></a>
+        <a href="#galeri-15">Galeri 15 Proyek <span>↗</span></a>
         <a href="#layanan">Layanan <span>↗</span></a>
+        <a href="#poster-promo">Promo Spesial <span>↗</span></a>
+        <a href="#galeri-video">Galeri Video <span>↗</span></a>
         <a href="#simulasi">Simulasi Biaya <span>↗</span></a>
         <a href="#kontak">Hubungi Kami <span>↗</span></a>
     </nav>
@@ -184,7 +262,7 @@
             <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,90 L1440,90 L1440,68 Q720,0 0,68 Z" fill="#ffffff"/></svg>
         </div>
         <div class="caption">
-            <span id="galCaptionCount">KOLEKSI PORTOFOLIO • KLIK FOTO UNTUK MEMPERBESAR</span>
+            <span id="galCaptionCount">15 KOLEKSI PORTOFOLIO • KLIK FOTO UNTUK MEMPERBESAR</span>
             <span>SLOW SLIDE INTERAKTIF</span>
         </div>
     </section>
@@ -255,6 +333,40 @@
                 <h3>Franchise & Massal</h3>
                 <p>Standarisasi produksi berulang untuk kebutuhan ekspansi cabang bisnis F&B dan retail Anda.</p>
             </div>
+        </div>
+    </section>
+
+    <!-- Banner Poster Promosi -->
+    <section class="poster-sec" id="poster-promo">
+        <div class="poster-card">
+            <div class="poster-content">
+                <span class="poster-tag" id="bannerPosterTag">★ PENAWARAN TERBATAS BULAN INI</span>
+                <h2 id="bannerPosterTitle">Paket Booth Siap Jual + Gratis Desain 3D.</h2>
+                <p id="bannerPosterDesc">Mulai buka cabang F&B atau retail Anda dengan kualitas workshop presisi. Konsultasikan ukuran lokasi dan kebutuhan branding bersama tim MitraBooth.</p>
+                <a class="poster-btn" id="bannerPosterBtn" href="https://wa.me/6281316426495?text=Halo%20MitraBooth,%20saya%20tertarik%20dengan%20banner%20promo%20booth." target="_blank">Ambil Promo Sekarang ↗</a>
+            </div>
+            <div class="poster-img-wrap">
+                <img id="bannerPosterImg" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80" alt="Banner Poster Promosi MitraBooth" onerror="this.src='https://placehold.co/800x600/102b50/ffffff?text=Promo+MitraBooth'">
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri Video Slider Otomatis (3 Card per Tampilan, Maks 10 Video, Klik Pop-up) -->
+    <section class="video-sec" id="galeri-video">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">DOKUMENTASI PRODUKSI</p>
+                <h2>Galeri Video Proyek.</h2>
+            </div>
+            <p class="aside">Lihat langsung proses fabrikasi di workshop hingga hasil instalasi booth di lokasi pelanggan. Klik video untuk memutar.</p>
+        </div>
+        <div class="video-slider-wrap" id="videoSliderWrap">
+            <button class="vid-nav prev" id="vidPrevBtn" type="button" aria-label="Video Sebelumnya">←</button>
+            <div class="video-viewport">
+                <div class="video-track" id="videoGrid"></div>
+            </div>
+            <button class="vid-nav next" id="vidNextBtn" type="button" aria-label="Video Berikutnya">→</button>
+            <div class="vid-dots" id="videoDots"></div>
         </div>
     </section>
 
@@ -351,6 +463,7 @@
     </section>
 </main>
 
+<!-- Lightbox Foto -->
 <div class="lb" id="lightbox">
     <button class="lb-close" id="closeLb" aria-label="Tutup">×</button>
     <div class="lb-box">
@@ -360,6 +473,17 @@
     </div>
 </div>
 
+<!-- Pop-up Modal Video -->
+<div class="lb" id="videoModal" role="dialog" aria-modal="true">
+    <button class="lb-close" id="closeVidModal" aria-label="Tutup Video">×</button>
+    <div class="lb-box">
+        <div id="vidModalFrame" style="position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px #000a"></div>
+        <h4 id="vidModalTitle"></h4>
+        <p id="vidModalDesc"></p>
+    </div>
+</div>
+
+<!-- Pop-up Banner Promosi -->
 <div class="promo-modal" id="promoModal" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
     <div class="promo-card">
         <button class="promo-x" id="closePromoX" aria-label="Tutup Promosi">×</button>
@@ -393,6 +517,7 @@
     <button class="adm-btn" id="openAdminBtn">⚙ Admin Panel</button>
 </footer>
 
+<!-- Admin Panel CMS -->
 <div class="ax" id="adminPanel">
     <div class="ax-login" id="adminLoginBox">
         <div class="ax-card">
@@ -401,33 +526,22 @@
             <input type="password" id="adminPassInput" placeholder="Password Admin...">
             <p id="adminLoginErr" style="color:#b91c1c;font-size:12px;min-height:18px;margin:8px 0"></p>
             <div style="display:flex;gap:8px;justify-content:center">
-                <button class="pri" id="adminLoginSubmit">Masuk</button>
-                <button id="adminCancelLogin">Batal</button>
+                <button class="pri" id="adminLoginSubmit" type="button">Masuk</button>
+                <button id="adminCancelLogin" type="button">Batal</button>
             </div>
         </div>
     </div>
 
     <div id="adminDashboard" style="display:none">
         <div class="ax-bar">
-            <strong style="color:var(--navy);font-size:16px">MitraBooth CMS • Siap GitHub Pages</strong>
+            <strong style="color:var(--navy);font-size:16px">MitraBooth CMS • <span id="realtimeStatusLabel">Menghubungkan Realtime...</span></strong>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button class="org" id="adminDownloadHtmlBtn">⬇ Download HTML Siap GitHub</button>
-                <button id="adminResetBtn">Reset Default</button>
-                <button class="pri" id="adminCloseBtn">Tutup & Lihat Web</button>
+                <button class="pri" id="adminDownloadHtmlBtn" type="button">⬇ Download HTML Siap GitHub</button>
+                <button class="org" id="adminResetBtn" type="button">Reset Default</button>
+                <button class="pri" id="adminCloseBtn" type="button">Tutup & Lihat Web</button>
             </div>
         </div>
         <div class="ax-main">
-            <div class="ax-card" style="background:#fffbeb;border-color:#fde68a">
-                <h3 style="margin:0;color:#92400e">📌 Cara Simpan Permanen ke GitHub Pages</h3>
-                <p style="font-size:12px;color:#78350f;margin:6px 0 12px;line-height:1.5">
-                    Perubahan yang Anda upload di browser hanya tersimpan lokal sebelum diekspor. Setelah selesai upload foto atau edit konten, klik tombol <b>⬇ Download HTML Siap GitHub</b>, lalu ganti file <code>index.html</code> di repository GitHub Anda agar seluruh foto tampil permanen bagi semua pengunjung.
-                </p>
-                <div style="display:flex;gap:8px;flex-wrap:wrap">
-                    <button class="org" id="adminDownloadHtmlBtn2">⬇ Download index.html Baru</button>
-                    <button id="adminCopyDataBtn">📋 Salin Data JSON</button>
-                </div>
-            </div>
-
             <div class="ax-card">
                 <h3 style="margin:0;color:var(--navy)">1. Pengaturan Pop-up Banner Promosi</h3>
                 <p style="font-size:12px;color:#6b7280;margin:4px 0 12px">Aktifkan atau nonaktifkan pop-up promosi serta ubah teks penawarannya secara langsung.</p>
@@ -464,8 +578,8 @@
             </div>
 
             <div class="ax-card">
-                <h3 style="margin:0;color:var(--navy)">3. Kelola Galeri Hero (<span id="galCountLabel">0</span> Foto)</h3>
-                <p style="font-size:12px;color:#6b7280;margin:4px 0 12px">Tambah foto baru via upload file (otomatis dikompresi ringan) atau URL, maupun hapus foto yang ada.</p>
+                <h3 style="margin:0;color:var(--navy)">3. Kelola Galeri Hero (<span id="galCountLabel">15</span> Foto)</h3>
+                <p style="font-size:12px;color:#6b7280;margin:4px 0 12px">Tambah foto baru via upload file atau URL, maupun hapus foto yang ada. Perubahan langsung muncul di web.</p>
                 <div class="ax-grid">
                     <div>
                         <label>Upload File Foto dari Perangkat</label>
@@ -484,14 +598,14 @@
                             <label>Keterangan Material / Ukuran</label>
                             <input type="text" id="newPhotoDesc" placeholder="Multiplek HPL + Neon Box 2x2m">
                         </div>
-                        <button class="pri" id="addPhotoBtn">+ Tambah Foto</button>
+                        <button class="pri" id="addPhotoBtn" type="button">+ Tambah Foto</button>
                     </div>
                 </div>
                 <div class="ax-gal-list" id="adminPhotoList"></div>
             </div>
 
             <div class="ax-card">
-                <h3 style="margin:0;color:var(--navy)">4. Kelola Portofolio & Kalkulator (<span id="portCountLabel">0</span> Item — Foto & Video)</h3>
+                <h3 style="margin:0;color:var(--navy)">4. Kelola Portofolio & Kalkulator (<span id="portCountLabel">15</span> Item — Foto & Video)</h3>
                 <p style="font-size:12px;color:#6b7280;margin:4px 0 12px">Tambah, edit, atau hapus foto & video untuk slider bagian Portofolio & Kalkulator. Bisa masukkan URL atau upload langsung dari perangkat.</p>
                 <input type="hidden" id="portEditIndex" value="-1">
                 <div class="ax-grid">
@@ -519,75 +633,165 @@
                             <label>Deskripsi Spesifikasi</label>
                             <input type="text" id="portDesc" placeholder="Finishing HPL Taco, Rangka Besi Galvanis & LED Strip">
                         </div>
-                        <button class="pri" id="savePortBtn">+ Tambah Portofolio</button>
-                        <button id="cancelPortEditBtn" style="display:none">Batal Edit</button>
+                        <button class="pri" id="savePortBtn" type="button">+ Tambah Portofolio</button>
+                        <button id="cancelPortEditBtn" type="button" style="display:none">Batal Edit</button>
                     </div>
                 </div>
                 <div class="ax-gal-list" id="adminPortList"></div>
+            </div>
+
+            <div class="ax-card">
+                <h3 style="margin:0;color:var(--navy)">5. Kelola Galeri Video (<span id="vidCountLabel">10</span> / 10 Video)</h3>
+                <p style="font-size:12px;color:#6b7280;margin:4px 0 12px">Slider menampilkan 3 kartu video sekaligus di layar desktop dan mendukung hingga 10 video. Klik kartu video di halaman depan untuk membuka pop-up pemutar.</p>
+                <div class="ax-grid">
+                    <div>
+                        <label>URL Video (YouTube / MP4 / WebM)</label>
+                        <input type="text" id="newVidUrl" placeholder="https://www.youtube.com/watch?v=...">
+                    </div>
+                    <div>
+                        <label>Judul Video</label>
+                        <input type="text" id="newVidTitle" placeholder="Proses Produksi Booth">
+                    </div>
+                    <div class="ax-full" style="display:flex;gap:8px;align-items:end;flex-wrap:wrap">
+                        <div style="flex:1;min-width:220px">
+                            <label>Deskripsi Singkat</label>
+                            <input type="text" id="newVidDesc" placeholder="Fabrikasi rangka hollow & HPL rapi.">
+                        </div>
+                        <button class="pri" id="addVidBtn" type="button">+ Tambah Video</button>
+                    </div>
+                </div>
+                <div class="ax-gal-list" id="adminVidList"></div>
             </div>
         </div>
     </div>
 </div>
 <div class="ax-toast" id="axToast">Perubahan otomatis tersimpan!</div>
 
-<script id="site-default-data" type="application/json">{"eyebrow":"DESIGN • BUILD • SOLUTION","heroTitle":"Wujudkan Ruang Usaha <em>Impian</em> Anda.","heroCopy":"Partner terpercaya untuk produksi booth pameran, gerobak modern, kios kontainer, dan interior komersial custom dengan presisi tinggi.","introCopy":"Kami menggabungkan desain arsitektural fungsional dengan kekuatan konstruksi workshop untuk menciptakan identitas visual bisnis yang menjual.","waNumber":"081316426495","email":"infomitrabooth@gmail.com","promoEnabled":true,"promoBadge":"PROMO SPESIAL BULAN INI","promoTitle":"Gratis Desain 3D & Konsultasi Ukuran!","promoDesc":"Wujudkan Booth Pameran, Retail Booth, atau Custom Booth impian Anda dengan potongan spesial untuk pemesanan bulan ini.","unitPrices":[{"name":"Gerobak / Portable Booth","price":2500000},{"name":"Booth Indoor / Mall","price":3200000,"selected":true},{"name":"Kios Semi Container Outdoor","price":3800000},{"name":"Booth Pameran","price":2950000},{"name":"Retail Booth","price":3400000},{"name":"Custom Booth","price":3650000}],"testiQuote":"Pengerjaan sangat rapi dan tepat waktu. Desain 3D yang diajukan benar-benar mirip 99% dengan hasil akhir booth kami di mall.","testiAuthor":"Rizky Pratama","testiRole":"Owner Kopi Senja","photos":[{"url":"https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&q=80","title":"01. Booth Kopi Industrial","desc":"Rangka besi hollow & finishing kayu solid"},{"url":"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80","title":"02. Island Counter Mall","desc":"HPL Taco motif marmer & LED warm white"},{"url":"https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=80","title":"03. Rak Display Retail","desc":"Konstruksi modular besi hitam & ambalan jati"},{"url":"https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80","title":"04. Interior Lounge Modern","desc":"Custom furniture & partisi ruangan"},{"url":"https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80","title":"05. Partisi Kaca Komersial","desc":"Aluminium powder coating & kaca tempered"},{"url":"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80","title":"06. Showroom Produk","desc":"Tata cahaya galeri & meja resepsionis"},{"url":"https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=700&q=80","title":"07. Kios Kafe Outdoor","desc":"Material tahan cuaca & kanopi lipat"},{"url":"https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80","title":"08. Coffee Bar Minimalis","desc":"Top table solid surface & kabinet bar"},{"url":"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80","title":"09. Meja Kasir & POS","desc":"Desain ergonomis dengan manajemen kabel rapi"},{"url":"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80","title":"10. Resto & Dining Booth","desc":"Sofa custom & partisi kayu akustik"},{"url":"https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=700&q=80","title":"11. Booth Pameran Expo","desc":"Sistem knockdown mudah bongkar pasang"},{"url":"https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=80","title":"12. Gerobak Kuliner Modern","desc":"Roda heavy-duty & neon box akrilik"},{"url":"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80","title":"13. Receptionist Desk","desc":"Kombinasi HPL woodgrain & indirect LED"},{"url":"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=700&q=80","title":"14. Pop-Up Store Concept","desc":"Desain tematik untuk aktivasi brand"},{"url":"https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=700&q=80","title":"15. Custom Studio & Office","desc":"Meja kerja kolaboratif & rak arsip"}],"portfolio":[{"type":"image","url":"https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80","title":"Island Booth Coffee Shop 3x3m","desc":"Finishing HPL Taco, Rangka Besi Galvanis & LED Strip"},{"type":"image","url":"https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=1000&q=80","title":"Kios Semi Container Outdoor","desc":"Plat Spandek, Cat Duco Weatherproof & Kanopi Hidrolik"},{"type":"image","url":"https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80","title":"Gerobak Portable Event","desc":"Aluminium Ringan, Stiker Vinyl Laminasi & Meja Lipat"},{"type":"image","url":"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80","title":"Counter Minuman Kekinian Mall","desc":"Multiplek 18mm, Top Table Marmer PVC & Neon Box"},{"type":"image","url":"https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=80","title":"Retail Display & Rak Butik","desc":"Rangka Hollow Powder Coating & Ambalan Kayu Jati"},{"type":"image","url":"https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=80","title":"Interior Kafe & Lounge","desc":"Custom Wall Panel, Sofa Booth & Pencahayaan Warm"},{"type":"image","url":"https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80","title":"Partisi Kaca & Ruang Kantor","desc":"Aluminium Hitam Doff & Kaca Tempered 10mm"},{"type":"image","url":"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=80","title":"Showroom & Galeri Produk","desc":"Pedestal Display Custom & Spotlight Rel"},{"type":"image","url":"https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80","title":"Espresso Bar Minimalis","desc":"Top Table Solid Surface & Kabinet Penyimpanan"},{"type":"image","url":"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80","title":"Meja Kasir & Area POS","desc":"Ergonomis dengan Jalur Kabel Tersembunyi"},{"type":"image","url":"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80","title":"Restoran & Dining Area","desc":"Partisi Kayu Akustik & Meja Makan Custom"},{"type":"image","url":"https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1000&q=80","title":"Booth Pameran Expo Knockdown","desc":"Sistem Rakit Cepat & Backdrop Branding 3D"},{"type":"image","url":"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80","title":"Receptionist Desk Klinik & Kantor","desc":"Kombinasi HPL Woodgrain & Indirect LED"},{"type":"image","url":"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1000&q=80","title":"Pop-Up Store Aktivasi Brand","desc":"Konstruksi Ringan & Finishing Duco Satin"},{"type":"image","url":"https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1000&q=80","title":"Studio Kreatif & Workspace","desc":"Meja Kerja Kolaboratif & Rak Arsip Modular"}]}</script>
+<script id="site-default-data" type="application/json">
+{
+  "eyebrow": "DESIGN • BUILD • SOLUTION",
+  "heroTitle": "Wujudkan Ruang Usaha <em>Impian</em> Anda.",
+  "heroCopy": "Partner terpercaya untuk produksi booth pameran, gerobak modern, kios kontainer, dan interior komersial custom dengan presisi tinggi.",
+  "introCopy": "Kami menggabungkan desain arsitektural fungsional dengan kekuatan konstruksi workshop untuk menciptakan identitas visual bisnis yang menjual.",
+  "waNumber": "081316426495",
+  "email": "infomitrabooth@gmail.com",
+  "promoEnabled": true,
+  "promoBadge": "PROMO SPESIAL BULAN INI",
+  "promoTitle": "Gratis Desain 3D & Konsultasi Ukuran!",
+  "promoDesc": "Wujudkan Booth Pameran, Retail Booth, atau Custom Booth impian Anda dengan potongan spesial untuk pemesanan bulan ini.",
+  "bannerPoster": {
+    "tag": "★ PENAWARAN TERBATAS BULAN INI",
+    "title": "Paket Booth Siap Jual + Gratis Desain 3D.",
+    "desc": "Mulai buka cabang F&B atau retail Anda dengan kualitas workshop presisi. Konsultasikan ukuran lokasi dan kebutuhan branding bersama tim MitraBooth.",
+    "img": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80"
+  },
+  "unitPrices": [
+    { "name": "Gerobak / Portable Booth", "price": 2500000 },
+    { "name": "Booth Indoor / Mall", "price": 3200000, "selected": true },
+    { "name": "Kios Semi Container Outdoor", "price": 3800000 },
+    { "name": "Booth Pameran", "price": 2950000 },
+    { "name": "Retail Booth", "price": 3400000 },
+    { "name": "Custom Booth", "price": 3650000 }
+  ],
+  "testiQuote": "Pengerjaan sangat rapi dan tepat waktu. Desain 3D yang diajukan benar-benar mirip 99% dengan hasil akhir booth kami di mall.",
+  "testiAuthor": "Rizky Pratama",
+  "testiRole": "Owner Kopi Senja",
+  "photos": [
+    { "url": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&q=80", "title": "01. Booth Kopi Industrial", "desc": "Rangka besi hollow & finishing kayu solid" },
+    { "url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80", "title": "02. Island Counter Mall", "desc": "HPL Taco motif marmer & LED warm white" },
+    { "url": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=80", "title": "03. Rak Display Retail", "desc": "Konstruksi modular besi hitam & ambalan jati" },
+    { "url": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80", "title": "04. Interior Lounge Modern", "desc": "Custom furniture & partisi ruangan" },
+    { "url": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80", "title": "05. Partisi Kaca Komersial", "desc": "Aluminium powder coating & kaca tempered" },
+    { "url": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80", "title": "06. Showroom Produk", "desc": "Tata cahaya galeri & meja resepsionis" },
+    { "url": "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=700&q=80", "title": "07. Kios Kafe Outdoor", "desc": "Material tahan cuaca & kanopi lipat" },
+    { "url": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80", "title": "08. Coffee Bar Minimalis", "desc": "Top table solid surface & kabinet bar" },
+    { "url": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80", "title": "09. Meja Kasir & POS", "desc": "Desain ergonomis dengan manajemen kabel rapi" },
+    { "url": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80", "title": "10. Resto & Dining Booth", "desc": "Sofa custom & partisi kayu akustik" },
+    { "url": "https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=700&q=80", "title": "11. Booth Pameran Expo", "desc": "Sistem knockdown mudah bongkar pasang" },
+    { "url": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=80", "title": "12. Gerobak Kuliner Modern", "desc": "Roda heavy-duty & neon box akrilik" },
+    { "url": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80", "title": "13. Receptionist Desk", "desc": "Kombinasi HPL woodgrain & indirect LED" },
+    { "url": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=700&q=80", "title": "14. Pop-Up Store Concept", "desc": "Desain tematik untuk aktivasi brand" },
+    { "url": "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=700&q=80", "title": "15. Custom Studio & Office", "desc": "Meja kerja kolaboratif & rak arsip" }
+  ],
+  "portfolio": [
+    { "type": "image", "url": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80", "title": "Island Booth Coffee Shop 3x3m", "desc": "Finishing HPL Taco, Rangka Besi Galvanis & LED Strip" },
+    { "type": "image", "url": "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=1000&q=80", "title": "Kios Semi Container Outdoor", "desc": "Plat Spandek, Cat Duco Weatherproof & Kanopi Hidrolik" },
+    { "type": "image", "url": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80", "title": "Gerobak Portable Event", "desc": "Aluminium Ringan, Stiker Vinyl Laminasi & Meja Lipat" },
+    { "type": "image", "url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80", "title": "Counter Minuman Kekinian Mall", "desc": "Multiplek 18mm, Top Table Marmer PVC & Neon Box" },
+    { "type": "image", "url": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=80", "title": "Retail Display & Rak Butik", "desc": "Rangka Hollow Powder Coating & Ambalan Kayu Jati" },
+    { "type": "image", "url": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=80", "title": "Interior Kafe & Lounge", "desc": "Custom Wall Panel, Sofa Booth & Pencahayaan Warm" },
+    { "type": "image", "url": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80", "title": "Partisi Kaca & Ruang Kantor", "desc": "Aluminium Hitam Doff & Kaca Tempered 10mm" },
+    { "type": "image", "url": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=80", "title": "Showroom & Galeri Produk", "desc": "Pedestal Display Custom & Spotlight Rel" },
+    { "type": "image", "url": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80", "title": "Espresso Bar Minimalis", "desc": "Top Table Solid Surface & Kabinet Penyimpanan" },
+    { "type": "image", "url": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80", "title": "Meja Kasir & Area POS", "desc": "Ergonomis dengan Jalur Kabel Tersembunyi" },
+    { "type": "image", "url": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80", "title": "Restoran & Dining Area", "desc": "Partisi Kayu Akustik & Meja Makan Custom" },
+    { "type": "image", "url": "https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1000&q=80", "title": "Booth Pameran Expo Knockdown", "desc": "Sistem Rakit Cepat & Backdrop Branding 3D" },
+    { "type": "image", "url": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80", "title": "Receptionist Desk Klinik & Kantor", "desc": "Kombinasi HPL Woodgrain & Indirect LED" },
+    { "type": "image", "url": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1000&q=80", "title": "Pop-Up Store Aktivasi Brand", "desc": "Konstruksi Ringan & Finishing Duco Satin" },
+    { "type": "image", "url": "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1000&q=80", "title": "Studio Kreatif & Workspace", "desc": "Meja Kerja Kolaboratif & Rak Arsip Modular" }
+  ],
+  "videos": [
+    { "title": "01. Proses Fabrikasi Workshop", "desc": "Dari rangka besi hollow hingga finishing HPL rapi.", "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" },
+    { "title": "02. Instalasi Island Booth Mall", "desc": "Pemasangan cepat sistem knockdown di area foodcourt.", "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" },
+    { "title": "03. Finishing Duco & Neon Box", "desc": "Detail pencahayaan LED warm white & branding akrilik.", "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4" },
+    { "title": "04. Booth Kopi Industrial 3x2m", "desc": "Desain ergonomis untuk barista & antrean cepat.", "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4" },
+    { "title": "05. Kios Semi Container Outdoor", "desc": "Material tahan cuaca dengan kanopi hidrolik.", "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4" },
+    { "title": "06. Gerobak Portable Event", "desc": "Ringan, mudah dibongkar pasang & masuk mobil.", "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4" },
+    { "title": "07. Retail Counter Mall Premium", "desc": "Top table marmer PVC & kabinet penyimpanan luas.", "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4" },
+    { "title": "08. Booth Pameran Modular", "desc": "Konstruksi kokoh untuk pameran skala nasional.", "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" },
+    { "title": "09. Makeover Interior Kafe", "desc": "Transformasi ruang usaha jadi lebih estetik.", "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4" },
+    { "title": "10. Pengiriman & Setting Lokasi", "desc": "Tim instalasi siap kirim ke seluruh Indonesia.", "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" }
+  ]
+}
+</script>
 
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+<script>
+    const $ = (id) => document.getElementById(id);
+    const STORAGE_KEY = 'mitrabooth_site_data_v1';
 
-    const STORAGE_KEY = 'mitrabooth_site_data_v2';
-    const DEFAULT_DATA = JSON.parse(document.getElementById('site-default-data').textContent);
-
-    let siteData;
-    try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        siteData = saved ? JSON.parse(saved) : structuredClone(DEFAULT_DATA);
-    } catch (e) {
-        siteData = structuredClone(DEFAULT_DATA);
-    }
-
-    function normalizeSiteData(raw) {
-        const merged = Object.assign({}, structuredClone(DEFAULT_DATA), raw || {});
-        if (!Array.isArray(merged.photos) || !merged.photos.length) {
-            merged.photos = structuredClone(DEFAULT_DATA.photos);
-        }
-        if (!Array.isArray(merged.portfolio) || !merged.portfolio.length) {
-            merged.portfolio = structuredClone(DEFAULT_DATA.portfolio);
-        }
-        if (typeof merged.promoEnabled === 'undefined') {
-            merged.promoEnabled = DEFAULT_DATA.promoEnabled;
-            merged.promoBadge = DEFAULT_DATA.promoBadge;
-            merged.promoTitle = DEFAULT_DATA.promoTitle;
-            merged.promoDesc = DEFAULT_DATA.promoDesc;
-        }
-        if (!Array.isArray(merged.unitPrices) || !merged.unitPrices.length) {
-            merged.unitPrices = structuredClone(DEFAULT_DATA.unitPrices);
-        }
-        return merged;
-    }
-
-    siteData = normalizeSiteData(siteData);
-
-    // Inisialisasi sinkronisasi realtime cloud agar perubahan langsung terlihat semua orang
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let publicDocRef = null;
-    let isApplyingRemote = false;
-
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'mitrabooth-app';
-    if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+    function safeClone(obj) {
         try {
-            const firebaseConfig = JSON.parse(__firebase_config);
-            const app = initializeApp(firebaseConfig);
-            db = getFirestore(app);
-            auth = getAuth(app);
-            publicDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'mitrabooth_site');
-        } catch (err) {
-            console.warn('Cloud sync unavailable:', err);
+            return structuredClone(obj);
+        } catch (e) {
+            return JSON.parse(JSON.stringify(obj));
         }
+    }
+
+    const DEFAULT_DATA = (() => {
+        try {
+            const raw = $('site-default-data')?.textContent || '{}';
+            return JSON.parse(raw);
+        } catch (e) {
+            return {};
+        }
+    })();
+
+    let siteData = (() => {
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            return saved ? JSON.parse(saved) : safeClone(DEFAULT_DATA);
+        } catch (e) {
+            return safeClone(DEFAULT_DATA);
+        }
+    })();
+
+    if (!Array.isArray(siteData.photos) || !siteData.photos.length) {
+        siteData.photos = safeClone(DEFAULT_DATA.photos || []);
+    }
+    if (!Array.isArray(siteData.portfolio) || !siteData.portfolio.length) {
+        siteData.portfolio = safeClone(DEFAULT_DATA.portfolio || []);
+    }
+    if (!Array.isArray(siteData.videos)) {
+        siteData.videos = safeClone(DEFAULT_DATA.videos || []);
+    }
+    if (typeof siteData.promoEnabled === 'undefined') {
+        siteData.promoEnabled = DEFAULT_DATA.promoEnabled ?? true;
+        siteData.promoBadge = DEFAULT_DATA.promoBadge || 'PROMO SPESIAL BULAN INI';
+        siteData.promoTitle = DEFAULT_DATA.promoTitle || 'Gratis Desain 3D & Konsultasi Ukuran!';
+        siteData.promoDesc = DEFAULT_DATA.promoDesc || '';
+    }
+    if (!Array.isArray(siteData.unitPrices) || !siteData.unitPrices.length) {
+        siteData.unitPrices = safeClone(DEFAULT_DATA.unitPrices || []);
     }
 
     function formatWaIntl(num) {
@@ -597,46 +801,46 @@
         return clean || '6281316426495';
     }
 
-    // Kompresi otomatis gambar upload agar ukuran ringan & cepat tersinkron realtime ke semua pengunjung
-    function compressImageFile(file, maxWidth = 860, quality = 0.72) {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onerror = reject;
-            reader.onload = (ev) => {
-                const img = new Image();
-                img.onerror = () => resolve(ev.target.result);
-                img.onload = () => {
-                    let w = img.width;
-                    let h = img.height;
-                    if (w > maxWidth) {
-                        h = Math.round((h * maxWidth) / w);
-                        w = maxWidth;
-                    }
-                    const canvas = document.createElement('canvas');
-                    canvas.width = w;
-                    canvas.height = h;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, w, h);
-                    const mime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
-                    resolve(canvas.toDataURL(mime, quality));
-                };
-                img.src = ev.target.result;
-            };
-            reader.readAsDataURL(file);
-        });
+    function getYoutubeEmbed(url) {
+        if (!url || typeof url !== 'string') return null;
+        const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+        if (!m) return null;
+        return `https://www.youtube.com/embed/${m[1]}?rel=0&modestbranding=1&playsinline=1`;
     }
 
-    const heroViewport = document.getElementById('heroViewport');
-    const heroTrack = document.getElementById('heroTrack');
+    function getYoutubeWatchUrl(url) {
+        if (!url || typeof url !== 'string') return null;
+        const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+        return m ? `https://www.youtube.com/watch?v=${m[1]}` : null;
+    }
+
+    function getYoutubeThumb(url) {
+        if (!url || typeof url !== 'string') return null;
+        const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+        return m ? `https://img.youtube.com/vi/${m[1]}/hqdefault.jpg` : null;
+    }
+
+    function isDirectVideoFile(url) {
+        if (!url || typeof url !== 'string') return false;
+        return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url) || url.startsWith('data:video/') || url.startsWith('blob:');
+    }
+
+    function getYoutubeThumb(url) {
+        if (!url || typeof url !== 'string') return null;
+        const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+        return m ? `https://img.youtube.com/vi/${m[1]}/hqdefault.jpg` : null;
+    }
+
+    const heroViewport = $('heroViewport');
+    const heroTrack = $('heroTrack');
     let hasMoved = false;
 
     function renderHeroCurvedGallery() {
         if (!heroTrack) return;
         heroTrack.innerHTML = '';
-        const list = siteData.photos.length ? siteData.photos : DEFAULT_DATA.photos;
-        const galCaption = document.getElementById('galCaptionCount');
-        if (galCaption) {
-            galCaption.textContent = `${list.length} KOLEKSI PORTOFOLIO • KLIK FOTO UNTUK MEMPERBESAR`;
+        const list = siteData.photos.length ? siteData.photos : (DEFAULT_DATA.photos || []);
+        if ($('galCaptionCount')) {
+            $('galCaptionCount').textContent = `${list.length} KOLEKSI PORTOFOLIO • KLIK FOTO UNTUK MEMPERBESAR`;
         }
 
         for (let loop = 0; loop < 3; loop++) {
@@ -644,10 +848,10 @@
                 const slide = document.createElement('div');
                 slide.className = 'slide';
                 slide.innerHTML = `
-                    <img src="${p.url}" alt="${p.title}" loading="lazy" onerror="this.src='https://placehold.co/600x750/102b50/ffffff?text=MitraBooth+${idx+1}'">
+                    <img src="${p.url}" alt="${p.title || ''}" loading="lazy" onerror="this.src='https://placehold.co/600x750/102b50/ffffff?text=MitraBooth+${idx+1}'">
                     <div class="slide-info">
-                        <b>${p.title}</b>
-                        <small>${p.desc}</small>
+                        <b>${p.title || ''}</b>
+                        <small>${p.desc || ''}</small>
                     </div>
                 `;
                 slide.addEventListener('click', () => {
@@ -659,144 +863,149 @@
     }
 
     function applySiteData() {
-        document.getElementById('txtEyebrow').textContent = siteData.eyebrow;
-        document.getElementById('txtHeroTitle').innerHTML = siteData.heroTitle;
-        document.getElementById('txtHeroCopy').textContent = siteData.heroCopy;
-        document.getElementById('txtIntroCopy').textContent = siteData.introCopy;
-        document.getElementById('txtTestiQuote').textContent = siteData.testiQuote;
-        document.getElementById('txtTestiAuthor').textContent = siteData.testiAuthor;
-        document.getElementById('txtTestiRole').textContent = siteData.testiRole;
+        if ($('txtEyebrow')) $('txtEyebrow').textContent = siteData.eyebrow || '';
+        if ($('txtHeroTitle')) $('txtHeroTitle').innerHTML = siteData.heroTitle || '';
+        if ($('txtHeroCopy')) $('txtHeroCopy').textContent = siteData.heroCopy || '';
+        if ($('txtIntroCopy')) $('txtIntroCopy').textContent = siteData.introCopy || '';
+        if ($('txtTestiQuote')) $('txtTestiQuote').textContent = siteData.testiQuote || '';
+        if ($('txtTestiAuthor')) $('txtTestiAuthor').textContent = siteData.testiAuthor || '';
+        if ($('txtTestiRole')) $('txtTestiRole').textContent = siteData.testiRole || '';
 
         const waIntl = formatWaIntl(siteData.waNumber);
         const waBaseUrl = `https://wa.me/${waIntl}`;
-        document.getElementById('drawerWa').href = waBaseUrl;
-        document.getElementById('contactWaLink').href = waBaseUrl;
-        document.getElementById('floatWa').href = `${waBaseUrl}?text=${encodeURIComponent('Halo MitraBooth, saya ingin konsultasi pembuatan booth.')}`;
+        if ($('drawerWa')) $('drawerWa').href = waBaseUrl;
+        if ($('contactWaLink')) $('contactWaLink').href = waBaseUrl;
+        if ($('floatWa')) $('floatWa').href = `${waBaseUrl}?text=${encodeURIComponent('Halo MitraBooth, saya ingin konsultasi pembuatan booth.')}`;
 
-        const dispWa = document.getElementById('dispWa');
-        dispWa.href = waBaseUrl;
-        dispWa.textContent = siteData.waNumber;
+        if ($('dispWa')) {
+            $('dispWa').href = waBaseUrl;
+            $('dispWa').textContent = siteData.waNumber || '0813-1642-6495';
+        }
+        if ($('dispEmail')) {
+            $('dispEmail').href = `mailto:${siteData.email || 'infomitrabooth@gmail.com'}`;
+            $('dispEmail').textContent = siteData.email || 'infomitrabooth@gmail.com';
+        }
+        if ($('footerEmail')) {
+            $('footerEmail').href = `mailto:${siteData.email || 'infomitrabooth@gmail.com'}`;
+            $('footerEmail').textContent = siteData.email || 'infomitrabooth@gmail.com';
+        }
 
-        const dispEmail = document.getElementById('dispEmail');
-        dispEmail.href = `mailto:${siteData.email}`;
-        dispEmail.textContent = siteData.email;
+        const bp = siteData.bannerPoster || DEFAULT_DATA.bannerPoster || {};
+        if ($('bannerPosterTag')) $('bannerPosterTag').textContent = bp.tag || '★ PENAWARAN TERBATAS BULAN INI';
+        if ($('bannerPosterTitle')) $('bannerPosterTitle').textContent = bp.title || 'Paket Booth Siap Jual + Gratis Desain 3D.';
+        if ($('bannerPosterDesc')) $('bannerPosterDesc').textContent = bp.desc || '';
+        if ($('bannerPosterImg') && bp.img) $('bannerPosterImg').src = bp.img;
+        if ($('bannerPosterBtn')) {
+            $('bannerPosterBtn').href = `${waBaseUrl}?text=${encodeURIComponent('Halo MitraBooth, saya tertarik dengan promo: ' + (bp.title || 'Paket Booth'))}`;
+        }
 
-        const footerEmail = document.getElementById('footerEmail');
-        footerEmail.href = `mailto:${siteData.email}`;
-        footerEmail.textContent = siteData.email;
-
-        document.getElementById('promoBadge').textContent = siteData.promoBadge || DEFAULT_DATA.promoBadge;
-        document.getElementById('promoTitle').textContent = siteData.promoTitle || DEFAULT_DATA.promoTitle;
-        document.getElementById('promoDesc').textContent = siteData.promoDesc || DEFAULT_DATA.promoDesc;
-        document.getElementById('promoWaBtn').href = `${waBaseUrl}?text=${encodeURIComponent('Halo MitraBooth, saya ingin klaim promo: ' + (siteData.promoTitle || 'Promo Booth'))}`;
+        if ($('promoBadge')) $('promoBadge').textContent = siteData.promoBadge || DEFAULT_DATA.promoBadge || '';
+        if ($('promoTitle')) $('promoTitle').textContent = siteData.promoTitle || DEFAULT_DATA.promoTitle || '';
+        if ($('promoDesc')) $('promoDesc').textContent = siteData.promoDesc || DEFAULT_DATA.promoDesc || '';
+        if ($('promoWaBtn')) {
+            $('promoWaBtn').href = `${waBaseUrl}?text=${encodeURIComponent('Halo MitraBooth, saya ingin klaim promo: ' + (siteData.promoTitle || 'Promo Booth'))}`;
+        }
 
         renderUnitSelect();
         renderHeroCurvedGallery();
+        renderVideoGallery();
         renderPortfolioSlider();
         hitungHarga();
         renderAdminUnitPrices();
         renderAdminPhotos();
         renderAdminPortfolio();
+        renderAdminVideos();
     }
 
-    async function pushRealtimeCloud() {
-        if (!db || !publicDocRef || !currentUser || isApplyingRemote) return;
-        try {
-            const payload = JSON.parse(JSON.stringify(siteData));
-            await setDoc(publicDocRef, {
-                data: payload,
-                updatedAt: Date.now(),
-                updatedBy: currentUser.uid
-            });
-        } catch (err) {
-            console.warn('Gagal sinkron realtime:', err);
-        }
-    }
-
-    function saveAndSync(notifyMsg = 'Tersimpan & terupdate realtime untuk semua pengunjung!') {
+    function saveAndSync() {
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
         } catch (err) {}
         applySiteData();
-        pushRealtimeCloud();
-        showToast(notifyMsg);
-    }
-
-    async function initRealtimeSync() {
-        if (!auth || !db || !publicDocRef) return;
-        try {
-            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                await signInWithCustomToken(auth, __initial_auth_token);
-            } else {
-                await signInAnonymously(auth);
-            }
-            currentUser = auth.currentUser;
-            if (!currentUser) return;
-
-            onSnapshot(
-                publicDocRef,
-                (snap) => {
-                    if (!snap.exists()) {
-                        pushRealtimeCloud();
-                        return;
-                    }
-                    const remote = snap.data();
-                    if (!remote || !remote.data) return;
-                    if (remote.updatedBy === currentUser.uid && !isApplyingRemote) {
-                        return;
-                    }
-                    isApplyingRemote = true;
-                    siteData = normalizeSiteData(remote.data);
-                    try {
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
-                    } catch (e) {}
-                    applySiteData();
-                    syncAdminInputs();
-                    isApplyingRemote = false;
-                    showToast('Galeri & konten terupdate realtime!');
-                },
-                (err) => {
-                    console.warn('Realtime listener error:', err);
-                }
-            );
-        } catch (err) {
-            console.warn('Auth error:', err);
+        if (typeof window.pushRealtimeState === 'function') {
+            window.pushRealtimeState(siteData);
         }
+        showToast('Perubahan otomatis terupdate realtime!');
     }
-
-    initRealtimeSync();
 
     window.addEventListener('storage', (e) => {
         if (e.key === STORAGE_KEY && e.newValue) {
-            siteData = normalizeSiteData(JSON.parse(e.newValue));
-            applySiteData();
-            syncAdminInputs();
+            try {
+                siteData = JSON.parse(e.newValue);
+                applySiteData();
+                syncAdminInputs();
+            } catch (err) {}
         }
     });
 
-    const lb = document.getElementById('lightbox');
+    const lb = $('lightbox');
     function openLightbox(photo) {
-        document.getElementById('lbImg').src = photo.url;
-        document.getElementById('lbTitle').textContent = photo.title;
-        document.getElementById('lbDesc').textContent = photo.desc;
+        if (!lb || !photo) return;
+        if ($('lbImg')) $('lbImg').src = photo.url || '';
+        if ($('lbTitle')) $('lbTitle').textContent = photo.title || '';
+        if ($('lbDesc')) $('lbDesc').textContent = photo.desc || '';
         lb.classList.add('show');
     }
-    const closeLbBtn = document.getElementById('closeLb');
-    if (closeLbBtn) closeLbBtn.onclick = () => lb.classList.remove('show');
+    if ($('closeLb') && lb) $('closeLb').onclick = () => lb.classList.remove('show');
     if (lb) lb.onclick = (e) => { if (e.target === lb) lb.classList.remove('show'); };
 
-    const drawer = document.getElementById('drawer');
-    const overlay = document.getElementById('overlay');
+    const vidModal = $('videoModal');
+    function openVideoModal(vid) {
+        if (!vidModal || !vid) return;
+        const frame = $('vidModalFrame');
+        const safeUrl = String(vid.url || '').trim();
+        const yt = getYoutubeEmbed(safeUrl);
+        const ytWatch = getYoutubeWatchUrl(safeUrl);
+        if (frame) {
+            frame.innerHTML = '';
+            if (yt && !isDirectVideoFile(safeUrl)) {
+                const iframe = document.createElement('iframe');
+                iframe.src = yt;
+                iframe.title = vid.title || 'Video Proyek';
+                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+                iframe.allowFullscreen = true;
+                iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+                frame.appendChild(iframe);
+            } else {
+                const video = document.createElement('video');
+                video.src = safeUrl;
+                video.controls = true;
+                video.autoplay = true;
+                video.playsInline = true;
+                video.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000';
+                video.onerror = () => {
+                    frame.innerHTML = `<div style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#e2e8f0;background:#0f172a"><div><p style="margin:0 0 12px;font-size:14px">Video tidak dapat diputar langsung di frame ini.</p><a href="${safeUrl}" target="_blank" rel="noopener" style="display:inline-block;background:#f47721;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700">Buka Video di Tab Baru ↗</a></div></div>`;
+                };
+                frame.appendChild(video);
+            }
+        }
+        if ($('vidModalTitle')) $('vidModalTitle').textContent = vid.title || '';
+        if ($('vidModalDesc')) {
+            const descText = vid.desc || '';
+            $('vidModalDesc').innerHTML = ytWatch
+                ? `${descText}<br><a href="${ytWatch}" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;color:#f47721;font-weight:700;text-decoration:underline">Jika muncul Error 153, klik untuk Tonton di YouTube ↗</a>`
+                : descText;
+        }
+        vidModal.classList.add('show');
+    }
+    function closeVideoModal() {
+        if (!vidModal) return;
+        vidModal.classList.remove('show');
+        if ($('vidModalFrame')) $('vidModalFrame').innerHTML = '';
+    }
+    if ($('closeVidModal')) $('closeVidModal').onclick = closeVideoModal;
+    if (vidModal) vidModal.onclick = (e) => { if (e.target === vidModal) closeVideoModal(); };
+
+    const drawer = $('drawer');
+    const overlay = $('overlay');
     const toggleDrawer = (open) => {
         if (drawer) drawer.classList.toggle('open', open);
         if (overlay) overlay.classList.toggle('show', open);
     };
-    const openDrawerBtn = document.getElementById('openDrawer');
-    const closeDrawerBtn = document.getElementById('closeDrawer');
-    if (openDrawerBtn) openDrawerBtn.onclick = () => toggleDrawer(true);
-    if (closeDrawerBtn) closeDrawerBtn.onclick = () => toggleDrawer(false);
+    if ($('openDrawer')) $('openDrawer').onclick = () => toggleDrawer(true);
+    if ($('closeDrawer')) $('closeDrawer').onclick = () => toggleDrawer(false);
     if (overlay) overlay.onclick = () => toggleDrawer(false);
-    if (drawer) drawer.querySelectorAll('a').forEach(a => a.onclick = () => toggleDrawer(false));
+    if (drawer) drawer.querySelectorAll('a').forEach(a => { a.onclick = () => toggleDrawer(false); });
 
     let scrollPos = 0, isDragging = false, startX = 0, startScroll = 0, isHovered = false;
     if (heroViewport) {
@@ -831,17 +1040,133 @@
     }
     requestAnimationFrame(animateHeroGallery);
 
-    let slideIdx = 0;
-    const track = document.getElementById('simTrack');
+    let vidSlideIdx = 0;
+    let vidAutoTimer = null;
 
-    function getYoutubeEmbed(url) {
-        const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
-        return m ? `https://www.youtube.com/embed/${m[1]}?rel=0` : null;
+    function getVisibleVideoCardsCount() {
+        if (window.innerWidth <= 700) return 1;
+        if (window.innerWidth <= 960) return 2;
+        return 3;
     }
+
+    function updateVideoSlider() {
+        const vidTrack = $('videoGrid');
+        const dotsWrap = $('videoDots');
+        if (!vidTrack) return;
+        const cards = vidTrack.querySelectorAll('.vid-card');
+        if (!cards.length) {
+            vidTrack.style.transform = 'translate3d(0,0,0)';
+            if (dotsWrap) dotsWrap.innerHTML = '';
+            return;
+        }
+        const visibleCount = getVisibleVideoCardsCount();
+        const maxIdx = Math.max(0, cards.length - visibleCount);
+        if (vidSlideIdx > maxIdx) vidSlideIdx = 0;
+        if (vidSlideIdx < 0) vidSlideIdx = maxIdx;
+
+        const cardWidth = cards[0].getBoundingClientRect().width;
+        const gap = 20;
+        const offset = vidSlideIdx * (cardWidth + gap);
+        vidTrack.style.transform = `translate3d(${-offset}px, 0, 0)`;
+
+        if (dotsWrap) {
+            dotsWrap.innerHTML = '';
+            for (let i = 0; i <= maxIdx; i++) {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.setAttribute('aria-label', `Slide Video ${i + 1}`);
+                if (i === vidSlideIdx) dot.classList.add('on');
+                dot.onclick = () => {
+                    vidSlideIdx = i;
+                    updateVideoSlider();
+                    startVideoAutoSlide();
+                };
+                dotsWrap.appendChild(dot);
+            }
+        }
+    }
+
+    function startVideoAutoSlide() {
+        if (vidAutoTimer) clearInterval(vidAutoTimer);
+        vidAutoTimer = setInterval(() => {
+            const vidTrack = $('videoGrid');
+            if (!vidTrack) return;
+            const total = vidTrack.querySelectorAll('.vid-card').length;
+            const maxIdx = Math.max(0, total - getVisibleVideoCardsCount());
+            if (maxIdx > 0) {
+                vidSlideIdx = vidSlideIdx >= maxIdx ? 0 : vidSlideIdx + 1;
+                updateVideoSlider();
+            }
+        }, 4500);
+    }
+
+    function renderVideoGallery() {
+        const vidTrack = $('videoGrid');
+        if (!vidTrack) return;
+        const list = (Array.isArray(siteData.videos) ? siteData.videos : []).slice(0, 10);
+        vidTrack.innerHTML = '';
+
+        list.forEach((vid) => {
+            const card = document.createElement('article');
+            card.className = 'vid-card';
+            const thumb = getYoutubeThumb(vid.url || '');
+            let mediaEl = '';
+            if (thumb) {
+                mediaEl = `<img src="${thumb}" alt="${vid.title || ''}" loading="lazy" onerror="this.src='https://placehold.co/640x360/102b50/ffffff?text=Video+MitraBooth'">`;
+            } else {
+                mediaEl = `<video src="${vid.url || ''}" muted playsinline preload="metadata" onerror="this.outerHTML='<img src=\\'https://placehold.co/640x360/102b50/ffffff?text=Video+MitraBooth\\' alt=\\'Video\\'>'"></video>`;
+            }
+            card.innerHTML = `
+                <div class="vid-frame">
+                    ${mediaEl}
+                    <div class="vid-play"><span>▶</span></div>
+                </div>
+                <div class="vid-body">
+                    <h3>${vid.title || 'Video Proyek'}</h3>
+                    <p>${vid.desc || ''}</p>
+                </div>
+            `;
+            card.addEventListener('click', () => {
+                if (vidAutoTimer) clearInterval(vidAutoTimer);
+                openVideoModal(vid);
+            });
+            vidTrack.appendChild(card);
+        });
+
+        updateVideoSlider();
+        startVideoAutoSlide();
+    }
+
+    if ($('vidNextBtn')) {
+        $('vidNextBtn').onclick = () => {
+            const total = $('videoGrid')?.querySelectorAll('.vid-card').length || 0;
+            const maxIdx = Math.max(0, total - getVisibleVideoCardsCount());
+            vidSlideIdx = vidSlideIdx >= maxIdx ? 0 : vidSlideIdx + 1;
+            updateVideoSlider();
+            startVideoAutoSlide();
+        };
+    }
+    if ($('vidPrevBtn')) {
+        $('vidPrevBtn').onclick = () => {
+            const total = $('videoGrid')?.querySelectorAll('.vid-card').length || 0;
+            const maxIdx = Math.max(0, total - getVisibleVideoCardsCount());
+            vidSlideIdx = vidSlideIdx <= 0 ? maxIdx : vidSlideIdx - 1;
+            updateVideoSlider();
+            startVideoAutoSlide();
+        };
+    }
+    if ($('videoSliderWrap')) {
+        $('videoSliderWrap').addEventListener('mouseenter', () => { if (vidAutoTimer) clearInterval(vidAutoTimer); });
+        $('videoSliderWrap').addEventListener('mouseleave', startVideoAutoSlide);
+    }
+    window.addEventListener('resize', updateVideoSlider);
+
+    let slideIdx = 0;
+    const track = $('simTrack');
 
     function renderPortfolioSlider() {
         if (!track) return;
-        const items = siteData.portfolio && siteData.portfolio.length ? siteData.portfolio : DEFAULT_DATA.portfolio;
+        const items = siteData.portfolio && siteData.portfolio.length ? siteData.portfolio : (DEFAULT_DATA.portfolio || []);
         if (slideIdx >= items.length) slideIdx = 0;
         track.innerHTML = '';
 
@@ -849,26 +1174,26 @@
             const slide = document.createElement('div');
             slide.className = 'sim-slide';
             const numStr = `${String(idx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
-            const ytUrl = item.type === 'video' ? getYoutubeEmbed(item.url) : null;
+            const ytUrl = item.type === 'video' ? getYoutubeEmbed(item.url || '') : null;
 
             let mediaHtml = '';
             if (item.type === 'video') {
                 if (ytUrl) {
-                    mediaHtml = `<iframe src="${ytUrl}" title="${item.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+                    mediaHtml = `<iframe src="${ytUrl}" title="${item.title || ''}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
                 } else {
-                    mediaHtml = `<video src="${item.url}" controls muted loop playsinline preload="metadata"></video>`;
+                    mediaHtml = `<video src="${item.url || ''}" controls muted loop playsinline preload="metadata"></video>`;
                 }
                 mediaHtml += `<span class="sim-badge">▶ VIDEO PROYEK</span>`;
             } else {
-                mediaHtml = `<img src="${item.url}" alt="${item.title}" onerror="this.src='https://placehold.co/900x650/102b50/ffffff?text=Portofolio+${idx+1}'">`;
+                mediaHtml = `<img src="${item.url || ''}" alt="${item.title || ''}" onerror="this.src='https://placehold.co/900x650/102b50/ffffff?text=Portofolio+${idx+1}'">`;
             }
 
             slide.innerHTML = `
                 ${mediaHtml}
                 <div class="sim-cap">
                     <div>
-                        <h3>${item.title}</h3>
-                        <p>${item.desc}</p>
+                        <h3>${item.title || ''}</h3>
+                        <p>${item.desc || ''}</p>
                     </div>
                     <span class="sim-count">${numStr}</span>
                 </div>
@@ -890,7 +1215,7 @@
     };
 
     let autoSlideTimer = null;
-    const simSliderBox = document.getElementById('simSliderBox');
+    const simSliderBox = $('simSliderBox');
 
     function startAutoSlide() {
         stopAutoSlide();
@@ -915,19 +1240,19 @@
         startAutoSlide();
     }
 
-    const nextSlideBtn = document.getElementById('nextSlide');
-    const prevSlideBtn = document.getElementById('prevSlide');
-    if (nextSlideBtn) {
-        nextSlideBtn.onclick = () => {
-            const totalSlides = track ? (track.children.length || 1) : 1;
+    if ($('nextSlide')) {
+        $('nextSlide').onclick = () => {
+            if (!track) return;
+            const totalSlides = track.children.length || 1;
             slideIdx = (slideIdx + 1) % totalSlides;
             updateSlider();
             restartAutoSlide();
         };
     }
-    if (prevSlideBtn) {
-        prevSlideBtn.onclick = () => {
-            const totalSlides = track ? (track.children.length || 1) : 1;
+    if ($('prevSlide')) {
+        $('prevSlide').onclick = () => {
+            if (!track) return;
+            const totalSlides = track.children.length || 1;
             slideIdx = (slideIdx - 1 + totalSlides) % totalSlides;
             updateSlider();
             restartAutoSlide();
@@ -940,12 +1265,10 @@
     }
     startAutoSlide();
 
-    const promoModal = document.getElementById('promoModal');
+    const promoModal = $('promoModal');
     const closePromo = () => { if (promoModal) promoModal.classList.remove('show'); };
-    const closePromoX = document.getElementById('closePromoX');
-    const closePromoBtn = document.getElementById('closePromoBtn');
-    if (closePromoX) closePromoX.onclick = closePromo;
-    if (closePromoBtn) closePromoBtn.onclick = closePromo;
+    if ($('closePromoX')) $('closePromoX').onclick = closePromo;
+    if ($('closePromoBtn')) $('closePromoBtn').onclick = closePromo;
     if (promoModal) promoModal.onclick = (e) => { if (e.target === promoModal) closePromo(); };
 
     setTimeout(() => {
@@ -955,16 +1278,16 @@
     }, 1200);
 
     let gradeMult = 1;
-    const jenisEl = document.getElementById('jenisBooth');
-    const pEl = document.getElementById('panjang');
-    const lEl = document.getElementById('lebar');
-    const hargaOut = document.getElementById('hargaOut');
-    const waLink = document.getElementById('waLink');
+    const jenisEl = $('jenisBooth');
+    const pEl = $('panjang');
+    const lEl = $('lebar');
+    const hargaOut = $('hargaOut');
+    const waLink = $('waLink');
 
     function renderUnitSelect() {
         if (!jenisEl) return;
         const prevIdx = jenisEl.selectedIndex;
-        const units = siteData.unitPrices && siteData.unitPrices.length ? siteData.unitPrices : DEFAULT_DATA.unitPrices;
+        const units = siteData.unitPrices && siteData.unitPrices.length ? siteData.unitPrices : (DEFAULT_DATA.unitPrices || []);
         jenisEl.innerHTML = '';
         units.forEach((u, idx) => {
             const opt = document.createElement('option');
@@ -978,7 +1301,7 @@
     }
 
     const hitungHarga = () => {
-        if (!jenisEl || !pEl || !lEl || !hargaOut) return;
+        if (!jenisEl || !pEl || !lEl) return;
         const base = parseFloat(jenisEl.value) || 3000000;
         const p = Math.max(0.5, parseFloat(pEl.value) || 1);
         const l = Math.max(0.5, parseFloat(lEl.value) || 1);
@@ -986,21 +1309,20 @@
         const total = Math.round((base * luas * gradeMult) / 100000) * 100000;
 
         const formatted = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(total);
-        hargaOut.textContent = formatted;
+        if (hargaOut) hargaOut.textContent = formatted;
 
-        if (waLink && jenisEl.options[jenisEl.selectedIndex]) {
-            const namaUnit = jenisEl.options[jenisEl.selectedIndex].text;
-            const pesan = encodeURIComponent(`Halo MitraBooth, saya tertarik membuat ${namaUnit} ukuran ${p}m x ${l}m dengan estimasi ${formatted}. Boleh diskusi lebih lanjut?`);
-            const waIntl = formatWaIntl(siteData.waNumber);
-            waLink.href = `https://wa.me/${waIntl}?text=${pesan}`;
-        }
+        const selectedOpt = jenisEl.options[jenisEl.selectedIndex];
+        const namaUnit = selectedOpt ? selectedOpt.text : 'Booth';
+        const pesan = encodeURIComponent(`Halo MitraBooth, saya tertarik membuat ${namaUnit} ukuran ${p}m x ${l}m dengan estimasi ${formatted}. Boleh diskusi lebih lanjut?`);
+        const waIntl = formatWaIntl(siteData.waNumber);
+        if (waLink) waLink.href = `https://wa.me/${waIntl}?text=${pesan}`;
     };
 
     document.querySelectorAll('#gradeSeg button').forEach(btn => {
         btn.onclick = () => {
             document.querySelectorAll('#gradeSeg button').forEach(b => b.classList.remove('on'));
             btn.classList.add('on');
-            gradeMult = parseFloat(btn.dataset.mult);
+            gradeMult = parseFloat(btn.dataset.mult) || 1;
             hitungHarga();
         };
     });
@@ -1009,73 +1331,63 @@
         if (el) el.addEventListener('input', hitungHarga);
     });
 
-    const adminPanel = document.getElementById('adminPanel');
-    const adminLoginBox = document.getElementById('adminLoginBox');
-    const adminDashboard = document.getElementById('adminDashboard');
+    const adminPanel = $('adminPanel');
+    const adminLoginBox = $('adminLoginBox');
+    const adminDashboard = $('adminDashboard');
     let toastTimer;
 
     function showToast(msg) {
-        const t = document.getElementById('axToast');
+        const t = $('axToast');
         if (!t) return;
         t.textContent = msg;
         t.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
     }
 
     function syncAdminInputs() {
-        const promoEnabledEl = document.getElementById('promoEnabledSelect');
-        const promoBadgeEl = document.getElementById('promoBadgeInput');
-        const promoTitleEl = document.getElementById('promoTitleInput');
-        const promoDescEl = document.getElementById('promoDescInput');
-        if (promoEnabledEl) promoEnabledEl.value = String(!!siteData.promoEnabled);
-        if (promoBadgeEl) promoBadgeEl.value = siteData.promoBadge || '';
-        if (promoTitleEl) promoTitleEl.value = siteData.promoTitle || '';
-        if (promoDescEl) promoDescEl.value = siteData.promoDesc || '';
+        if ($('promoEnabledSelect')) $('promoEnabledSelect').value = String(!!siteData.promoEnabled);
+        if ($('promoBadgeInput')) $('promoBadgeInput').value = siteData.promoBadge || '';
+        if ($('promoTitleInput')) $('promoTitleInput').value = siteData.promoTitle || '';
+        if ($('promoDescInput')) $('promoDescInput').value = siteData.promoDesc || '';
     }
 
-    const promoEnabledSelect = document.getElementById('promoEnabledSelect');
-    const promoBadgeInput = document.getElementById('promoBadgeInput');
-    const promoTitleInput = document.getElementById('promoTitleInput');
-    const promoDescInput = document.getElementById('promoDescInput');
-    const previewPromoNowBtn = document.getElementById('previewPromoNowBtn');
-
-    if (promoEnabledSelect) {
-        promoEnabledSelect.addEventListener('change', (e) => {
+    if ($('promoEnabledSelect')) {
+        $('promoEnabledSelect').addEventListener('change', (e) => {
             siteData.promoEnabled = e.target.value === 'true';
             saveAndSync();
         });
     }
-    if (promoBadgeInput) {
-        promoBadgeInput.addEventListener('input', (e) => {
+    if ($('promoBadgeInput')) {
+        $('promoBadgeInput').addEventListener('input', (e) => {
             siteData.promoBadge = e.target.value;
             saveAndSync();
         });
     }
-    if (promoTitleInput) {
-        promoTitleInput.addEventListener('input', (e) => {
+    if ($('promoTitleInput')) {
+        $('promoTitleInput').addEventListener('input', (e) => {
             siteData.promoTitle = e.target.value;
             saveAndSync();
         });
     }
-    if (promoDescInput) {
-        promoDescInput.addEventListener('input', (e) => {
+    if ($('promoDescInput')) {
+        $('promoDescInput').addEventListener('input', (e) => {
             siteData.promoDesc = e.target.value;
             saveAndSync();
         });
     }
-    if (previewPromoNowBtn) {
-        previewPromoNowBtn.addEventListener('click', () => {
+    if ($('previewPromoNowBtn')) {
+        $('previewPromoNowBtn').addEventListener('click', () => {
             if (adminPanel) adminPanel.classList.remove('show');
             if (promoModal) promoModal.classList.add('show');
         });
     }
 
     function renderAdminUnitPrices() {
-        const grid = document.getElementById('adminUnitPricesGrid');
+        const grid = $('adminUnitPricesGrid');
         if (!grid) return;
         grid.innerHTML = '';
-        siteData.unitPrices.forEach((unit, idx) => {
+        (siteData.unitPrices || []).forEach((unit, idx) => {
             const wrap = document.createElement('div');
             wrap.innerHTML = `
                 <label>${unit.name} (Rp / m²)</label>
@@ -1085,9 +1397,11 @@
         });
         grid.querySelectorAll('input[data-unit-idx]').forEach(inp => {
             inp.addEventListener('input', () => {
-                const i = parseInt(inp.dataset.unitIdx);
+                const i = parseInt(inp.dataset.unitIdx, 10);
                 const val = Math.max(0, parseFloat(inp.value) || 0);
-                siteData.unitPrices[i].price = val;
+                if (siteData.unitPrices[i]) {
+                    siteData.unitPrices[i].price = val;
+                }
                 if (jenisEl && jenisEl.options[i]) {
                     jenisEl.options[i].value = val;
                 }
@@ -1095,26 +1409,27 @@
                 try {
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
                 } catch (err) {}
-                pushRealtimeCloud();
-                showToast('Harga /m² terupdate realtime!');
+                if (typeof window.pushRealtimeState === 'function') {
+                    window.pushRealtimeState(siteData);
+                }
+                showToast('Harga /m² otomatis tersimpan!');
             });
         });
     }
 
     function renderAdminPhotos() {
-        const list = document.getElementById('adminPhotoList');
-        const countLabel = document.getElementById('galCountLabel');
-        if (countLabel) countLabel.textContent = siteData.photos.length;
+        const list = $('adminPhotoList');
+        if ($('galCountLabel')) $('galCountLabel').textContent = siteData.photos.length;
         if (!list) return;
         list.innerHTML = '';
         siteData.photos.forEach((p, idx) => {
             const row = document.createElement('div');
             row.className = 'ax-gitem';
             row.innerHTML = `
-                <img src="${p.url}" alt="" onerror="this.src='https://placehold.co/100x100/102b50/ffffff?text=Foto'">
+                <img src="${p.url || ''}" alt="" onerror="this.src='https://placehold.co/100x100/102b50/ffffff?text=Foto'">
                 <div>
-                    <b>${p.title}</b>
-                    <span style="color:#6b7280">${p.desc}</span>
+                    <b>${p.title || ''}</b>
+                    <span style="color:#6b7280">${p.desc || ''}</span>
                 </div>
                 <div class="ax-gacts">
                     <button class="del" type="button" data-del="${idx}">Hapus</button>
@@ -1124,86 +1439,73 @@
         });
         list.querySelectorAll('[data-del]').forEach(btn => {
             btn.onclick = () => {
-                siteData.photos.splice(parseInt(btn.dataset.del), 1);
-                saveAndSync('Foto dihapus & terupdate realtime untuk semua orang!');
+                siteData.photos.splice(parseInt(btn.dataset.del, 10), 1);
+                saveAndSync();
             };
         });
     }
 
-    const openAdminBtn = document.getElementById('openAdminBtn');
-    const adminCancelLogin = document.getElementById('adminCancelLogin');
-    const adminCloseBtn = document.getElementById('adminCloseBtn');
-    const adminLoginSubmit = document.getElementById('adminLoginSubmit');
-
-    if (openAdminBtn) {
-        openAdminBtn.onclick = () => {
+    if ($('openAdminBtn')) {
+        $('openAdminBtn').onclick = () => {
             if (adminPanel) adminPanel.classList.add('show');
             syncAdminInputs();
         };
     }
-    if (adminCancelLogin) adminCancelLogin.onclick = () => { if (adminPanel) adminPanel.classList.remove('show'); };
-    if (adminCloseBtn) adminCloseBtn.onclick = () => { if (adminPanel) adminPanel.classList.remove('show'); };
+    if ($('adminCancelLogin')) $('adminCancelLogin').onclick = () => { if (adminPanel) adminPanel.classList.remove('show'); };
+    if ($('adminCloseBtn')) $('adminCloseBtn').onclick = () => { if (adminPanel) adminPanel.classList.remove('show'); };
 
-    if (adminLoginSubmit) {
-        adminLoginSubmit.onclick = () => {
-            const passInput = document.getElementById('adminPassInput');
-            const pass = passInput ? passInput.value : '';
+    if ($('adminLoginSubmit')) {
+        $('adminLoginSubmit').onclick = () => {
+            const pass = $('adminPassInput') ? $('adminPassInput').value : '';
             if (pass === 'admin123') {
                 if (adminLoginBox) adminLoginBox.style.display = 'none';
                 if (adminDashboard) adminDashboard.style.display = 'block';
                 syncAdminInputs();
-            } else {
-                const errEl = document.getElementById('adminLoginErr');
-                if (errEl) errEl.textContent = 'Password salah!';
+            } else if ($('adminLoginErr')) {
+                $('adminLoginErr').textContent = 'Password salah!';
             }
         };
     }
 
-    const newPhotoFile = document.getElementById('newPhotoFile');
-    const addPhotoBtn = document.getElementById('addPhotoBtn');
-
-    if (newPhotoFile) {
-        newPhotoFile.addEventListener('change', async (e) => {
+    if ($('newPhotoFile')) {
+        $('newPhotoFile').addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
-            const titleEl = document.getElementById('newPhotoTitle');
-            const urlEl = document.getElementById('newPhotoUrl');
-            if (titleEl && !titleEl.value.trim()) {
-                titleEl.value = file.name.replace(/\.[^/.]+$/, '');
+            if ($('newPhotoTitle') && !$('newPhotoTitle').value.trim()) {
+                $('newPhotoTitle').value = file.name.replace(/\.[^/.]+$/, '');
             }
-            showToast('Mengompresi foto...');
-            const compressed = await compressImageFile(file, 860, 0.72);
-            if (urlEl) urlEl.value = compressed;
-            showToast('Foto siap ditambahkan!');
+            const reader = new FileReader();
+            reader.onload = () => {
+                if ($('newPhotoUrl')) $('newPhotoUrl').value = reader.result;
+                showToast('Foto siap ditambahkan!');
+            };
+            reader.readAsDataURL(file);
         });
     }
 
-    if (addPhotoBtn) {
-        addPhotoBtn.onclick = () => {
-            const urlEl = document.getElementById('newPhotoUrl');
-            const titleEl = document.getElementById('newPhotoTitle');
-            const descEl = document.getElementById('newPhotoDesc');
-            const url = urlEl ? urlEl.value.trim() : '';
-            const title = (titleEl ? titleEl.value.trim() : '') || `Proyek #${siteData.photos.length + 1}`;
-            const desc = (descEl ? descEl.value.trim() : '') || 'Custom Booth MitraBooth';
+    if ($('addPhotoBtn')) {
+        $('addPhotoBtn').onclick = () => {
+            const url = $('newPhotoUrl') ? $('newPhotoUrl').value.trim() : '';
+            const title = ($('newPhotoTitle') ? $('newPhotoTitle').value.trim() : '') || `Proyek #${siteData.photos.length + 1}`;
+            const desc = ($('newPhotoDesc') ? $('newPhotoDesc').value.trim() : '') || 'Custom Booth MitraBooth';
             if (!url) return showToast('Pilih file foto atau masukkan URL gambar terlebih dahulu!');
             siteData.photos.unshift({ url, title, desc });
-            if (newPhotoFile) newPhotoFile.value = '';
-            if (urlEl) urlEl.value = '';
-            if (titleEl) titleEl.value = '';
-            if (descEl) descEl.value = '';
-            saveAndSync('Foto baru terupload & langsung tampil untuk semua orang!');
+            if ($('newPhotoFile')) $('newPhotoFile').value = '';
+            if ($('newPhotoUrl')) $('newPhotoUrl').value = '';
+            if ($('newPhotoTitle')) $('newPhotoTitle').value = '';
+            if ($('newPhotoDesc')) $('newPhotoDesc').value = '';
+            saveAndSync();
         };
     }
 
-    const portEditIndexEl = document.getElementById('portEditIndex');
-    const portTypeEl = document.getElementById('portType');
-    const portFileEl = document.getElementById('portFileInput');
-    const portUrlEl = document.getElementById('portUrl');
-    const portTitleEl = document.getElementById('portTitle');
-    const portDescEl = document.getElementById('portDesc');
-    const savePortBtn = document.getElementById('savePortBtn');
-    const cancelPortEditBtn = document.getElementById('cancelPortEditBtn');
+    const portEditIndexEl = $('portEditIndex');
+    const portTypeEl = $('portType');
+    const portFileEl = $('portFileInput');
+    const portUrlEl = $('portUrl');
+    const portTitleEl = $('portTitle');
+    const portDescEl = $('portDesc');
+    const savePortBtn = $('savePortBtn');
+    const cancelPortEditBtn = $('cancelPortEditBtn');
 
     function resetPortForm() {
         if (portEditIndexEl) portEditIndexEl.value = '-1';
@@ -1217,7 +1519,7 @@
     }
 
     if (portFileEl) {
-        portFileEl.addEventListener('change', async (e) => {
+        portFileEl.addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
             const isVideo = file.type.startsWith('video/');
@@ -1225,26 +1527,18 @@
             if (portTitleEl && !portTitleEl.value.trim()) {
                 portTitleEl.value = file.name.replace(/\.[^/.]+$/, '');
             }
-            if (isVideo) {
-                const reader = new FileReader();
-                reader.onload = () => {
-                    if (portUrlEl) portUrlEl.value = reader.result;
-                    showToast('Video siap ditambahkan!');
-                };
-                reader.readAsDataURL(file);
-            } else {
-                showToast('Mengompresi foto...');
-                const compressed = await compressImageFile(file, 960, 0.74);
-                if (portUrlEl) portUrlEl.value = compressed;
-                showToast('Foto siap ditambahkan!');
-            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                if (portUrlEl) portUrlEl.value = reader.result;
+                showToast(isVideo ? 'Video siap ditambahkan!' : 'Foto siap ditambahkan!');
+            };
+            reader.readAsDataURL(file);
         });
     }
 
     function renderAdminPortfolio() {
-        const list = document.getElementById('adminPortList');
-        const countLabel = document.getElementById('portCountLabel');
-        if (countLabel) countLabel.textContent = siteData.portfolio.length;
+        const list = $('adminPortList');
+        if ($('portCountLabel')) $('portCountLabel').textContent = siteData.portfolio.length;
         if (!list) return;
         list.innerHTML = '';
         siteData.portfolio.forEach((item, idx) => {
@@ -1252,12 +1546,12 @@
             row.className = 'ax-gitem';
             const thumb = item.type === 'video'
                 ? `<div class="ax-gthumb">▶ VIDEO</div>`
-                : `<img src="${item.url}" alt="" onerror="this.src='https://placehold.co/100x100/102b50/ffffff?text=Foto'">`;
+                : `<img src="${item.url || ''}" alt="" onerror="this.src='https://placehold.co/100x100/102b50/ffffff?text=Foto'">`;
             row.innerHTML = `
                 ${thumb}
                 <div>
-                    <b>${idx + 1}. ${item.title}</b>
-                    <span style="color:#6b7280">${item.desc}</span>
+                    <b>${idx + 1}. ${item.title || ''}</b>
+                    <span style="color:#6b7280">${item.desc || ''}</span>
                 </div>
                 <div class="ax-gacts">
                     <button class="pri" type="button" data-pedit="${idx}">Edit</button>
@@ -1269,13 +1563,14 @@
 
         list.querySelectorAll('[data-pedit]').forEach(btn => {
             btn.onclick = () => {
-                const idx = parseInt(btn.dataset.pedit);
+                const idx = parseInt(btn.dataset.pedit, 10);
                 const item = siteData.portfolio[idx];
+                if (!item) return;
                 if (portEditIndexEl) portEditIndexEl.value = idx;
                 if (portTypeEl) portTypeEl.value = item.type || 'image';
-                if (portUrlEl) portUrlEl.value = item.url;
-                if (portTitleEl) portTitleEl.value = item.title;
-                if (portDescEl) portDescEl.value = item.desc;
+                if (portUrlEl) portUrlEl.value = item.url || '';
+                if (portTitleEl) portTitleEl.value = item.title || '';
+                if (portDescEl) portDescEl.value = item.desc || '';
                 if (savePortBtn) savePortBtn.textContent = 'Simpan Perubahan';
                 if (cancelPortEditBtn) cancelPortEditBtn.style.display = 'inline-block';
                 if (portTitleEl) portTitleEl.focus();
@@ -1284,10 +1579,10 @@
 
         list.querySelectorAll('[data-pdel]').forEach(btn => {
             btn.onclick = () => {
-                const idx = parseInt(btn.dataset.pdel);
+                const idx = parseInt(btn.dataset.pdel, 10);
                 siteData.portfolio.splice(idx, 1);
-                if (portEditIndexEl && parseInt(portEditIndexEl.value) === idx) resetPortForm();
-                saveAndSync('Portofolio dihapus & terupdate realtime!');
+                if (portEditIndexEl && parseInt(portEditIndexEl.value, 10) === idx) resetPortForm();
+                saveAndSync();
             };
         });
     }
@@ -1300,7 +1595,7 @@
             const desc = (portDescEl ? portDescEl.value.trim() : '') || 'Custom Booth & Interior MitraBooth';
             if (!url) return showToast('Masukkan URL atau upload file foto/video terlebih dahulu!');
 
-            const editIdx = portEditIndexEl ? parseInt(portEditIndexEl.value) : -1;
+            const editIdx = portEditIndexEl ? parseInt(portEditIndexEl.value, 10) : -1;
             if (editIdx >= 0 && editIdx < siteData.portfolio.length) {
                 siteData.portfolio[editIdx] = { type, url, title, desc };
                 slideIdx = editIdx;
@@ -1309,92 +1604,175 @@
                 slideIdx = 0;
             }
             resetPortForm();
-            saveAndSync('Portofolio terupdate realtime untuk semua pengunjung!');
+            saveAndSync();
         };
     }
 
     if (cancelPortEditBtn) cancelPortEditBtn.onclick = resetPortForm;
 
-    const adminDownloadHtmlBtn = document.getElementById('adminDownloadHtmlBtn');
-    const adminDownloadHtmlBtn2 = document.getElementById('adminDownloadHtmlBtn2');
-    const adminCopyDataBtn = document.getElementById('adminCopyDataBtn');
-
-    function triggerDownloadHtml() {
-        try {
-            const docClone = document.documentElement.cloneNode(true);
-            const heroTrackClone = docClone.querySelector('#heroTrack');
-            const simTrackClone = docClone.querySelector('#simTrack');
-            const adminPhotoListClone = docClone.querySelector('#adminPhotoList');
-            const adminPortListClone = docClone.querySelector('#adminPortList');
-            const adminUnitPricesClone = docClone.querySelector('#adminUnitPricesGrid');
-            const adminPanelClone = docClone.querySelector('#adminPanel');
-            const adminLoginClone = docClone.querySelector('#adminLoginBox');
-            const adminDashClone = docClone.querySelector('#adminDashboard');
-            const promoModalClone = docClone.querySelector('#promoModal');
-            const lightboxClone = docClone.querySelector('#lightbox');
-            const toastClone = docClone.querySelector('#axToast');
-
-            if (heroTrackClone) {
-                heroTrackClone.innerHTML = '';
-                heroTrackClone.removeAttribute('style');
-            }
-            if (simTrackClone) simTrackClone.innerHTML = '';
-            if (adminPhotoListClone) adminPhotoListClone.innerHTML = '';
-            if (adminPortListClone) adminPortListClone.innerHTML = '';
-            if (adminUnitPricesClone) adminUnitPricesClone.innerHTML = '';
-            if (adminPanelClone) adminPanelClone.classList.remove('show');
-            if (adminLoginClone) adminLoginClone.style.display = 'grid';
-            if (adminDashClone) adminDashClone.style.display = 'none';
-            if (promoModalClone) promoModalClone.classList.remove('show');
-            if (lightboxClone) lightboxClone.classList.remove('show');
-            if (toastClone) toastClone.classList.remove('show');
-
-            const dataEl = docClone.querySelector('#site-default-data');
-            if (dataEl) {
-                dataEl.textContent = JSON.stringify(siteData).replace(/<\/script>/gi, '<\\/script>');
-            }
-
-            const finalHtml = '<!doctype html>\n' + docClone.outerHTML;
-            const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'index.html';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-            showToast('File index.html berhasil diunduh! Siap di-upload ke GitHub.');
-        } catch (err) {
-            showToast('Gagal membuat file HTML.');
-        }
+    function renderAdminVideos() {
+        const list = $('adminVidList');
+        const vids = (Array.isArray(siteData.videos) ? siteData.videos : []).slice(0, 10);
+        if ($('vidCountLabel')) $('vidCountLabel').textContent = vids.length;
+        if (!list) return;
+        list.innerHTML = '';
+        vids.forEach((v, idx) => {
+            const row = document.createElement('div');
+            row.className = 'ax-gitem';
+            row.innerHTML = `
+                <div class="ax-gthumb">▶ ${idx + 1}</div>
+                <div>
+                    <b>${v.title || ''}</b>
+                    <span style="color:#6b7280">${v.desc || ''}</span>
+                </div>
+                <div class="ax-gacts">
+                    <button class="del" type="button" data-vdel="${idx}">Hapus</button>
+                </div>
+            `;
+            list.appendChild(row);
+        });
+        list.querySelectorAll('[data-vdel]').forEach(btn => {
+            btn.onclick = () => {
+                siteData.videos.splice(parseInt(btn.dataset.vdel, 10), 1);
+                saveAndSync();
+            };
+        });
     }
 
-    if (adminDownloadHtmlBtn) adminDownloadHtmlBtn.onclick = triggerDownloadHtml;
-    if (adminDownloadHtmlBtn2) adminDownloadHtmlBtn2.onclick = triggerDownloadHtml;
+    if ($('addVidBtn')) {
+        $('addVidBtn').onclick = () => {
+            if (!Array.isArray(siteData.videos)) siteData.videos = [];
+            if (siteData.videos.length >= 10) {
+                return showToast('Maksimal 10 video pada Galeri Video!');
+            }
+            const url = $('newVidUrl') ? $('newVidUrl').value.trim() : '';
+            const title = ($('newVidTitle') ? $('newVidTitle').value.trim() : '') || `Video #${siteData.videos.length + 1}`;
+            const desc = ($('newVidDesc') ? $('newVidDesc').value.trim() : '') || 'Dokumentasi produksi MitraBooth';
+            if (!url) return showToast('Masukkan URL video terlebih dahulu!');
+            siteData.videos.push({ title, desc, url });
+            if ($('newVidUrl')) $('newVidUrl').value = '';
+            if ($('newVidTitle')) $('newVidTitle').value = '';
+            if ($('newVidDesc')) $('newVidDesc').value = '';
+            saveAndSync();
+        };
+    }
 
-    if (adminCopyDataBtn) {
-        adminCopyDataBtn.onclick = async () => {
+    if ($('adminDownloadHtmlBtn')) {
+        $('adminDownloadHtmlBtn').onclick = () => {
             try {
-                await navigator.clipboard.writeText(JSON.stringify(siteData, null, 2));
-                showToast('Data JSON berhasil disalin ke clipboard!');
-            } catch (err) {
-                showToast('Gagal menyalin JSON.');
+                const clone = document.documentElement.cloneNode(true);
+                const dataScript = clone.querySelector('#site-default-data');
+                if (dataScript) {
+                    dataScript.textContent = JSON.stringify(siteData, null, 2);
+                }
+                const htmlContent = '<!doctype html>\n' + clone.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'index.html';
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+                showToast('File index.html berhasil diunduh!');
+            } catch (e) {
+                showToast('Gagal mengunduh file HTML');
             }
         };
     }
 
-    const adminResetBtn = document.getElementById('adminResetBtn');
-    if (adminResetBtn) {
-        adminResetBtn.onclick = () => {
-            siteData = structuredClone(DEFAULT_DATA);
+    if ($('adminResetBtn')) {
+        $('adminResetBtn').onclick = () => {
+            siteData = safeClone(DEFAULT_DATA);
             resetPortForm();
-            saveAndSync('Konten dikembalikan ke pengaturan awal & terupdate realtime!');
+            saveAndSync();
             syncAdminInputs();
+            showToast('Konten dikembalikan ke pengaturan awal');
         };
     }
 
     applySiteData();
+</script>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const statusEl = document.getElementById('realtimeStatusLabel');
+    const setStatus = (txt) => { if (statusEl) statusEl.textContent = txt; };
+
+    let dbRef = null;
+    let docRef = null;
+    let isRemoteApplying = false;
+
+    window.pushRealtimeState = async function(dataToSave) {
+        if (!dbRef || !docRef || isRemoteApplying) return;
+        try {
+            const payload = JSON.parse(JSON.stringify(dataToSave));
+            await setDoc(docRef, {
+                payload,
+                updatedAt: Date.now()
+            }, { merge: true });
+            setStatus('Realtime Aktif (Tersinkron)');
+        } catch (e) {
+            setStatus('Mode Lokal (Cek Ukuran Media)');
+        }
+    };
+
+    async function initRealtimeSync() {
+        try {
+            const appId = typeof __app_id !== 'undefined' && __app_id ? __app_id : 'mitrabooth-web';
+            if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                setStatus('Realtime Lokal Aktif');
+                return;
+            }
+            const firebaseConfig = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            const db = getFirestore(app);
+
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                await signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+                await signInAnonymously(auth);
+            }
+
+            dbRef = db;
+            docRef = doc(db, 'artifacts', appId, 'public', 'data', 'mitrabooth_state', 'live_site');
+            setStatus('Realtime Aktif');
+
+            const initialSnap = await getDoc(docRef);
+            if (initialSnap.exists() && initialSnap.data()?.payload) {
+                isRemoteApplying = true;
+                siteData = initialSnap.data().payload;
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData)); } catch (e) {}
+                applySiteData();
+                syncAdminInputs();
+                isRemoteApplying = false;
+            } else {
+                await pushRealtimeState(siteData);
+            }
+
+            onSnapshot(docRef, (snap) => {
+                if (!snap.exists()) return;
+                const remotePayload = snap.data()?.payload;
+                if (!remotePayload) return;
+                const serialized = JSON.stringify(remotePayload);
+                if (serialized === JSON.stringify(siteData)) return;
+                isRemoteApplying = true;
+                siteData = remotePayload;
+                try { localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
+                applySiteData();
+                syncAdminInputs();
+                isRemoteApplying = false;
+            }, () => {
+                setStatus('Realtime Lokal Aktif');
+            });
+        } catch (e) {
+            setStatus('Realtime Lokal Aktif');
+        }
+    }
+
+    initRealtimeSync();
 </script>
 </body>
 </html>
